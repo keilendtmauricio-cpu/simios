@@ -1,0 +1,28 @@
+# Formato del informe
+
+Lenguaje simple, sin jerga. Primero lo que importa.
+
+## Resumen
+Tres líneas: veredicto (se puede entregar / no se puede entregar), cuántas fallas por gravedad, cuántos casos se corrieron.
+
+## Fallas
+Ordenadas por gravedad:
+- **Crítica**: pierde o daña datos, o entrega resultados falsos.
+- **Alta**: se cae o bloquea una función principal.
+- **Media**: molesta o confunde, tiene rodeo.
+- **Baja**: detalle visual o de texto.
+
+Cada hallazgo:
+
+### [Gravedad] Título en una frase
+- **Qué pasa:** 
+- **Cómo repetirlo:** pasos o comando exacto, con su semilla si la hay
+- **Se esperaba:** 
+- **Evidencia:** mensaje, archivo o captura
+- **Causa probable:** `archivo:línea`, o "no determinada"
+
+## Sospechas
+Lo que ocurrió una vez y no se pudo repetir.
+
+## No atacado
+Qué quedó fuera y por qué.
