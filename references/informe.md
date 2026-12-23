@@ -3,7 +3,7 @@
 Lenguaje simple, sin jerga. Primero lo que importa.
 
 ## Resumen
-Tres líneas: veredicto (se puede entregar / no se puede entregar), cuántas fallas por gravedad, cuántos casos se corrieron. Al final, lo gastado contra el tope.
+Tres líneas: veredicto (se puede entregar / no se puede entregar), cuántas fallas por gravedad, cuántos casos se corrieron. Al final, el tiempo, el modelo y lo gastado contra el tope.
 
 ## Fallas
 Ordenadas por gravedad:

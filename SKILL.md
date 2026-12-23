@@ -34,7 +34,7 @@ El plan del usuario es para su trabajo, y un ataque puede dejarlo sin cupo. Ning
    - Si no, pregunta una sola vez: partir con el tope propuesto, partir en `controlado`, o no partir.
    - Con «NO ALCANZA», no partas: di cuándo se renueva.
 3. **Controla.** `presupuesto.py empezar` con un archivo de estado en el scratchpad. Mide de nuevo y corre `presupuesto.py control` antes de cada grupo de ataques, antes de lanzar subagentes y cuando vuelven. Obedece: **SEGUIR**; **CERRAR**, sin ataques nuevos, solo confirmar e informar; **PARAR**, escribir el informe con lo que hay. Solo el usuario puede subir el tope.
-4. **Anota.** Al final, `presupuesto.py terminar`. Di en el informe cuánto se gastó del tope.
+4. **Anota.** Al final, `presupuesto.py terminar ... --modelo "<el modelo que atacó>" --casos N --fallas N`. Di en el informe el tiempo, el modelo, los casos y cuánto se gastó del tope. Propón además la fila para `references/estadisticas.md`, sin nombrar el proyecto; es pública, así que se agrega solo con aprobación. Lo que no se midió no se estima.
 
 El tope son puntos del límite de 5 horas: con 35 % usado y tope 10, se llega a lo más a 45 %. Se mide entre pasos y es de toda la cuenta, así que puede pasarse un poco y también cuenta lo que se gaste en otras sesiones. No prometas exactitud. Con tope, lanza los subagentes de a uno o dos: varios a la vez pueden pasarlo antes de la siguiente medición.
 
@@ -46,7 +46,7 @@ El tope son puntos del límite de 5 horas: con 35 % usado y tope 10, se llega a 
 
 Los simios borran, sobrescriben y saturan. Por eso:
 
-1. Ataca solo una copia: `python "${CLAUDE_SKILL_DIR}/scripts/jaula.py" <proyecto> <destino en el scratchpad>`. La copia deja fuera secretos, datos reales y, si el proyecto usa git, todo lo que git ignora. Genera datos inventados para probar. El filtro es por nombre: claves escritas dentro del código y datos en `.json` o `.txt` sí pasan, así que revisa la copia.
+1. Ataca solo una copia: `python "${CLAUDE_SKILL_DIR}/scripts/jaula.py" <proyecto> <destino en el scratchpad>`. La copia deja fuera secretos, datos reales y, si el proyecto usa git, todo lo que git ignora. Una carpeta llamada «datos» entra solo si git sigue código en ella. Compara lo que quedó fuera con lo que el programa importa. Genera datos inventados para probar. El filtro es por nombre: claves escritas dentro del código y datos en `.json` o `.txt` sí pasan, así que revisa la copia.
 2. Una copia de carpeta no aísla. Antes de ejecutar nada, busca en el código rutas absolutas, escritura en la carpeta del usuario o AppData, bases de datos remotas, correo, Drive, APIs y pagos. Redirige cada uno a un sustituto falso dentro de la jaula. Si alguno no se puede redirigir, no ejecutes esa parte y dilo en el informe.
 3. Solo se atacan sistemas del usuario corriendo en este equipo. Contra un servidor publicado o compartido, detente y pregunta.
 4. Los ataques que toman el mouse o el teclado se avisan antes.

@@ -3,7 +3,7 @@
   presupuesto.py aviso    <proyecto> <nivel> --cinco 35 --semana 20 [--tope 10] [--contexto 40] [--reinicio "1h 30m"]
   presupuesto.py empezar  <estado.json> <nivel> --cinco 35 --semana 20 --tope 10
   presupuesto.py control  <estado.json> --cinco 38 --semana 20      -> SEGUIR, CERRAR o PARAR
-  presupuesto.py terminar <estado.json> <proyecto> --cinco 41 --semana 21
+  presupuesto.py terminar <estado.json> <proyecto> --cinco 41 --semana 21 [--modelo "Claude Opus 5.6" --casos 900 --fallas 4]
 
 Los números son los porcentajes usados del plan, tal como los muestra la app. El tope son puntos del límite de 5 horas:
 con 35 % usado y tope 10, el ataque llega a lo más a 45 %. Lo que costó queda en <proyecto>/informes-simios/consumo.json.
@@ -26,6 +26,13 @@ MINIMO = 3    # Con menos puntos no se alcanza a atacar e informar.
 def porcentaje(texto: str) -> int:
     n = int(texto.strip().rstrip("%").strip())
     if not 0 <= n <= 100:
+        raise ValueError
+    return n
+
+
+def cantidad(texto: str) -> int:
+    n = int(texto)
+    if n < 0:
         raise ValueError
     return n
 
@@ -55,13 +62,17 @@ def consumo_de(proyecto: Path) -> Path:
 
 
 def aviso(a):
-    previos = [x["gastado"] for x in leer_consumo(consumo_de(a.proyecto))[0] if x["nivel"] == a.nivel][-5:]
+    ataques = [x for x in leer_consumo(consumo_de(a.proyecto))[0] if x["nivel"] == a.nivel][-5:]
+    previos = [x["gastado"] for x in ataques]
     pedido = NIVELES[a.nivel] if a.tope is None else a.tope
     tope = min(pedido, FRENO - a.cinco)
     print(f"Simio: {a.nivel}")
     print(f"Tu plan ahora: {a.cinco}% usado del límite de 5 horas" + (f" (se renueva en {a.reinicio})" if a.reinicio else "") + f", {a.semana}% del semanal")
     print("Costo esperado: " + (f"entre {min(previos)} y {max(previos)} puntos, según {len(previos)} ataque(s) de este nivel aquí"
                                 if previos else "sin datos todavía; este ataque será el primero en medirse"))
+    if ataques and type(ataques[-1].get("minutos")) is int:
+        modelo = ataques[-1].get("modelo")
+        print(f"Tiempo esperado: el último tardó {ataques[-1]['minutos']} min" + (f" con {modelo}" if modelo and isinstance(modelo, str) else ""))
     if a.semana >= FRENO or tope < MINIMO:
         print("NO ALCANZA: queda muy poco para atacar e informar. Conviene esperar a que se renueve el límite")
         return
@@ -117,7 +128,9 @@ def terminar(a):
     if danado:
         reemplazar(ruta, ruta.with_name("consumo-danado.json"))
     minutos = max(0, round((time.time() - e["desde"]) / 60))
-    escribir(ruta, previos + [{"fecha": f"{date.today()}", "nivel": e["nivel"], "tope": e["tope"], "gastado": e["gastado"], "minutos": minutos}])
+    detalle = {k: v for k, v in (("modelo", a.modelo.strip()), ("casos", a.casos), ("fallas", a.fallas)) if v not in (None, "")}
+    escribir(ruta, previos + [{"fecha": f"{date.today()}", "nivel": e["nivel"], "tope": e["tope"], "gastado": e["gastado"],
+                               "minutos": minutos, **detalle}])
     a.estado.unlink()
     print(f"Gastó {e['gastado']} de {e['tope']} puntos en {minutos} min")
 
@@ -134,6 +147,10 @@ def main():
         o.add_argument("--semana", type=porcentaje, required=True)
         if nombre in ("aviso", "empezar"):
             o.add_argument("--tope", type=porcentaje, required=nombre == "empezar")
+        if nombre == "terminar":
+            o.add_argument("--modelo", default="")
+            o.add_argument("--casos", type=cantidad)
+            o.add_argument("--fallas", type=cantidad)
         if nombre == "aviso":
             o.add_argument("--contexto", type=porcentaje)
             o.add_argument("--reinicio", default="")

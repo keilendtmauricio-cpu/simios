@@ -30,3 +30,4 @@ Máximo 10. Formato: `- AAAA-MM-DD. Qué pasó. Causa. En qué se puede converti
 | El ataque completo tardaba demasiado | Grupos en paralelo | `SKILL.md` |
 | Se volvía a atacar lo que ya había resistido | Sellos que vencen solo si algo cambia | `scripts/sellos.py` |
 | Guardar fallaba si otro programa tomaba el archivo un instante | Se espera hasta un segundo antes de rendirse | `scripts/comun.py` |
+| La jaula dejó fuera una parte del programa porque su carpeta se llamaba «datos» | Si git sigue código en ella, entra; los datos siguen fuera | `scripts/autoprueba.py` |

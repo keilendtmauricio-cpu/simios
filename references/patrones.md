@@ -15,6 +15,8 @@ Fallas que ya aparecieron en sistemas reales, con la pista para verlas leyendo e
 | 9 | **Llamadas que llegan desordenadas** | Interfaz que llama sin esperar; hilos | Manda 1, 3, 2: debe quedar el 3 |
 | 10 | **Una parte mala apaga todo** | Una pantalla que arma muchos datos en una sola llamada | Rompe una sola fuente: el resto debe verse |
 | 11 | **Un bloqueo de un instante se trata como falla** | Reemplaza o borra archivos sin reintentar (en Windows, el antivirus los toma un momento) | Abre el archivo, suéltalo a los 0,3 s y guarda mientras tanto; reescribe cientos de veces seguidas |
+| 12 | **Lo que no se pudo leer se toma por vacío** | Una lectura que ante cualquier error devuelve lista vacía o nada, y otra función que después guarda todo de nuevo | Toma o daña el archivo al abrir, agrega algo y guarda: ¿sigue lo anterior? Si es una lista de protección (nombres, permisos), ¿se siguió como si no existiera? |
+| 13 | **Un error entra como si fueran datos** | La pantalla usa una respuesta sin mirar si trae un error, sobre todo al volver a leer lo recién guardado | Haz fallar solo esa segunda lectura: ¿qué queda en pantalla? Guarda otra vez y mira el disco |
 
 Cuando un ataque descubra un patrón que no está, propónlo aquí en términos generales.
 

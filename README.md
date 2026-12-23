@@ -6,7 +6,7 @@
 
 **Una tropa de simios que intenta romper tu sistema antes de que lo haga una persona.**
 
-Habilidad para [Claude Code](https://claude.com/claude-code) · [Historia](HISTORIA.md) · [Lo que han aprendido](references/aprendizajes.md)
+Habilidad para [Claude Code](https://claude.com/claude-code) · [Historia](HISTORIA.md) · [Lo que han aprendido](references/aprendizajes.md) · [Estadísticas](references/estadisticas.md)
 
 </div>
 
@@ -50,9 +50,19 @@ Tope pedido: 10 puntos, o sea hasta 45% del límite de 5 horas
 - **Tú pones el tope.** Si no lo pones, te proponen uno y preguntan.
 - **Al 80 % del tope** dejan de atacar y usan el resto para confirmar e informar.
 - **Nunca siguen** si llevas 90 % de tu límite de 5 horas o del semanal.
-- **Aprenden lo que cuesta:** cada ataque queda anotado en tu proyecto y mejora la próxima estimación.
+- **Aprenden lo que cuesta:** cada ataque queda anotado en tu proyecto, con su tiempo y su modelo, y mejora la próxima estimación.
 
 El tope no es exacto: se mide entre pasos y sobre toda tu cuenta. El porcentaje se lee en la app de escritorio de Claude; en la terminal te pedirán el número de `/usage`.
+
+## Cuánto demoran
+
+Primer ataque medido de principio a fin, sobre una app de escritorio en Python de 12.934 líneas que pasaba sus 552 pruebas:
+
+| Nivel | Modelo | Tiempo | Casos | Fallas | Gasto |
+|---|---|---|---|---|---|
+| `controlado 10%` | Claude Opus 5.6 | **13 min** | 10.182 | 17, de ellas 4 críticas | 4 de 10 puntos (plan Pro) |
+
+De esos 13 minutos, 4 fueron leer el proyecto y preparar los ataques, 6 atacar y repetir cada falla, y 3 escribir el informe. Es un solo proyecto: el tuyo puede tardar más o menos. Los próximos se suman en [estadísticas](references/estadisticas.md).
 
 ## La tropa
 
@@ -134,6 +144,7 @@ git clone https://github.com/keilendtmauricio-cpu/simios.git ~/.claude/skills/si
 | [`references/tropa.md`](references/tropa.md) | Qué hace cada simio |
 | [`references/aprendizajes.md`](references/aprendizajes.md) | La memoria |
 | [`references/informe.md`](references/informe.md) | El formato del informe |
+| [`references/estadisticas.md`](references/estadisticas.md) | Tiempo, modelo, casos y fallas de cada ataque medido |
 | `scripts/jaula.py` | Hace la copia segura |
 | `scripts/deformar.py` | Daña un archivo de todas las formas posibles |
 | `scripts/venenos.py` | Textos y archivos venenosos |

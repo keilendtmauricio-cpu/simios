@@ -2,6 +2,12 @@
 
 Cada versión nació de algo que salió mal. Lo más nuevo va arriba.
 
+## 6.0 · 23-12-2026 · Cuánto tardan y con qué modelo
+- **Problema:** no se sabía cuánto demora un ataque ni con qué modelo se hizo. Y la jaula dejó fuera una parte del programa porque su carpeta se llamaba «datos».
+- **Cambio:** cada ataque anota tiempo, modelo, casos y fallas, y el aviso muestra lo que tardó el anterior. Nacen las [estadísticas](references/estadisticas.md). La jaula reconoce una carpeta de código aunque tenga nombre de datos.
+- **Dos patrones nuevos:** «lo que no se pudo leer se toma por vacío» y «un error entra como si fueran datos».
+- **Resultado:** primer ataque `controlado` medido: 13 minutos con Claude Opus 5.6, 10.182 casos y 17 fallas en una app que pasaba sus 552 pruebas.
+
 ## 5.0 · 23-12-2026 · Saber cuánto gastan
 - **Problema:** un ataque podía consumir el plan de la persona sin avisarle.
 - **Cambio:** aviso antes de partir, tope en porcentaje para cualquier nivel y simio `controlado`, que ataca por partes, lo más dañino primero, y sigue otro día donde quedó.

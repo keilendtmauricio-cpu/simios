@@ -87,6 +87,18 @@ corre("jaula.py", g, T / "jaula_git")
 quedo = {r.relative_to(T / "jaula_git").as_posix() for r in (T / "jaula_git").rglob("*") if r.is_file()}
 caso("jaula deja fuera datos e ignorados por git", quedo == {".gitignore", "src/ñandú.py"}, str(quedo))
 
+# jaula: un módulo de código llamado «datos» entra; los datos de verdad, aunque estén en git, no
+m = T / "conmodulo"
+for n in ("app/datos/logica.py", "app/datos/modulo.json", "app/datos/clientes.json", "app/datos/clientes.csv", "datos/estado.json", "logs/uso.txt"):
+    (m / n).parent.mkdir(parents=True, exist_ok=True)
+    (m / n).write_text("x")
+subprocess.run(["git", "init", "-q", str(m)])
+subprocess.run(["git", "-C", str(m), "add", "app/datos/logica.py", "app/datos/modulo.json", "app/datos/clientes.csv", "datos/estado.json", "logs/uso.txt"],
+               capture_output=True)
+corre("jaula.py", m, T / "jaula_modulo")
+quedo = {r.relative_to(T / "jaula_modulo").as_posix() for r in (T / "jaula_modulo").rglob("*") if r.is_file()}
+caso("jaula copia un módulo de código llamado «datos», sin los datos", quedo == {"app/datos/logica.py", "app/datos/modulo.json"}, str(quedo))
+
 # deformar
 (T / "m.json").write_text(json.dumps({"lista": [{"id": "a"}], "n": 1}), encoding="utf-8")
 c, o, _ = corre("deformar.py", T / "m.json", T / "def")
@@ -177,6 +189,11 @@ caso("presupuesto: si el límite se renueva, no pierde la cuenta", "7 de 10" in 
 caso("presupuesto: el semanal también frena", gasto("control", est, cinco=3, semana=90)[1].startswith("PARAR"))
 c, o, _ = gasto("terminar", est, h, cinco=4)
 caso("presupuesto: recuerda lo que costó", c == 0 and not est.exists() and "entre 8 y 8" in gasto("aviso", h, "controlado")[1], o)
+gasto("empezar", est, "controlado", "--tope", 10)
+gasto("terminar", est, h, "--modelo", "Modelo de prueba", "--casos", 1200, "--fallas", 3, cinco=36)
+caso("presupuesto: recuerda modelo, casos y tiempo", {"modelo": "Modelo de prueba", "casos": 1200, "fallas": 3}.items()
+     <= json.loads((h / "informes-simios/consumo.json").read_text(encoding="utf-8"))[-1].items()
+     and "min con Modelo de prueba" in gasto("aviso", h, "controlado")[1])
 caso("presupuesto: rechaza porcentajes imposibles", all(gasto("aviso", h, "gorila", "--tope", x)[0] == 2 for x in ("101", "-1", "x", "")))
 import argparse, presupuesto
 gasto("empezar", est, "controlado", "--tope", 10)
