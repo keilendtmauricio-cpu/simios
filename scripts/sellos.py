@@ -9,11 +9,12 @@ cambia el patrón en references/patrones.md. Se guardan en <proyecto>/informes-s
 """
 import hashlib
 import json
-import os
 import re
 import sys
 from datetime import date
 from pathlib import Path
+
+from comun import escribir, reemplazar
 
 PATRONES = Path(__file__).resolve().parents[1] / "references" / "patrones.md"
 
@@ -106,12 +107,9 @@ def poner(proyecto: Path, ruta: Path, resultados: Path):
                        "huella": actuales[s["patron"]], "archivos": {a: huella(r.read_bytes()) for a, r in rutas.items()}})
     sellos, danado = leer(ruta)
     if danado:
-        os.replace(ruta, ruta.with_name("sellos-danado.json"))
+        reemplazar(ruta, ruta.with_name("sellos-danado.json"))
     todos = {(s["entrada"], s["patron"]): s for s in sellos + listos}
-    ruta.parent.mkdir(exist_ok=True)
-    parcial = ruta.with_name("sellos.json.parcial")
-    parcial.write_text(json.dumps(sorted(todos.values(), key=lambda s: (s["entrada"], s["patron"])), ensure_ascii=False, indent=1), encoding="utf-8")
-    os.replace(parcial, ruta)
+    escribir(ruta, sorted(todos.values(), key=lambda s: (s["entrada"], s["patron"])))
     print(f"{len(listos)} cruces sellados en {ruta}")
 
 

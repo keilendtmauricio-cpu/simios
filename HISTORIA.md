@@ -2,6 +2,11 @@
 
 Cada versión nació de algo que salió mal. Lo más nuevo va arriba.
 
+## 5.0 · 23-12-2026 · Saber cuánto gastan
+- **Problema:** un ataque podía consumir el plan de la persona sin avisarle.
+- **Cambio:** aviso antes de partir, tope en porcentaje para cualquier nivel y simio `controlado`, que ataca por partes, lo más dañino primero, y sigue otro día donde quedó.
+- Cada ataque anota lo que costó, para estimar mejor el siguiente.
+
 ## 4.0 · 23-12-2026 · Saber cuándo parar
 - **Problema:** nada les decía que algo ya estaba bueno, así que cada ataque partía de cero. Y las lecciones repetían lo que ya estaba en las reglas.
 - **Cambio:** sellos que vencen solo si algo cambia, regla para terminar el ataque y memoria en la que cada error se convierte en algo que lo impide.

@@ -14,6 +14,7 @@ Fallas que ya aparecieron en sistemas reales, con la pista para verlas leyendo e
 | 8 | **El arreglo cubre un camino y no sus hermanos** | La misma función con dos llamadores; la misma lectura en otra pantalla o programa | Por cada falla, busca la causa en todo el código y ataca cada lugar |
 | 9 | **Llamadas que llegan desordenadas** | Interfaz que llama sin esperar; hilos | Manda 1, 3, 2: debe quedar el 3 |
 | 10 | **Una parte mala apaga todo** | Una pantalla que arma muchos datos en una sola llamada | Rompe una sola fuente: el resto debe verse |
+| 11 | **Un bloqueo de un instante se trata como falla** | Reemplaza o borra archivos sin reintentar (en Windows, el antivirus los toma un momento) | Abre el archivo, suéltalo a los 0,3 s y guarda mientras tanto; reescribe cientos de veces seguidas |
 
 Cuando un ataque descubra un patrón que no está, propónlo aquí en términos generales.
 

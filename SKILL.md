@@ -1,7 +1,7 @@
 ---
 name: simios
 description: Tropa de simios de QA. Ataca un proyecto (escritorio, web, API o consola) con entradas venenosas, abuso de interfaz, volumen, sabotaje y revisión de resultados, siempre sobre una copia, y entrega un informe de fallas reproducidas.
-argument-hint: "[chimpance | gorila | kingkong] [qué atacar]"
+argument-hint: "[controlado | chimpance | gorila | kingkong] [tope, ej. 10%] [qué atacar]"
 disable-model-invocation: true
 ---
 
@@ -15,13 +15,32 @@ Pedido: `$ARGUMENTS`
 
 ## Nivel
 
-| Nivel | Qué corre | Subagentes | Tope orientativo |
+| Nivel | Qué corre | Subagentes | Tiempo orientativo |
 |---|---|---|---|
+| `controlado` | Lo más dañino primero, por partes, hasta donde alcance el tope. La próxima vez sigue donde quedó | ninguno | según el tope |
 | `chimpance` (por defecto) | Explorador, Tramposo, Jefe sobre lo que cambió o lo principal | ninguno | 15 min |
 | `gorila` | La tropa completa sobre todo el sistema | hasta 4 | 1 h |
 | `kingkong` | Tropa completa, rondas repetidas hasta que una ronda no halle nada nuevo | hasta 6 | lo que el usuario fije |
 
-Lanzar `/simios gorila` o `/simios kingkong` es el pedido del usuario de usar subagentes. Antes de `kingkong`, avisa que consume muchos tokens y confirma el tope.
+Lanzar `/simios gorila` o `/simios kingkong` es el pedido del usuario de usar subagentes.
+
+## El gasto (antes de todo lo demás)
+
+El plan del usuario es para su trabajo, y un ataque puede dejarlo sin cupo. Ningún simio parte sin que sepa cuánto le queda.
+
+1. **Mide.** Usa la herramienta de consumo de la app (`get_usage`; si está diferida, cárgala). Da el porcentaje usado del límite de 5 horas, del semanal y de esta conversación.
+2. **Avisa.** Corre `python "${CLAUDE_SKILL_DIR}/scripts/presupuesto.py" aviso <proyecto> <nivel> --cinco N --semana N --contexto N --reinicio "..."`, con `--tope N` si el pedido trae un porcentaje, y muéstrale el resultado al usuario.
+   - Si trajo un porcentaje, ese es su tope: avisa y parte.
+   - Si no, pregunta una sola vez: partir con el tope propuesto, partir en `controlado`, o no partir.
+   - Con «NO ALCANZA», no partas: di cuándo se renueva.
+3. **Controla.** `presupuesto.py empezar` con un archivo de estado en el scratchpad. Mide de nuevo y corre `presupuesto.py control` antes de cada grupo de ataques, antes de lanzar subagentes y cuando vuelven. Obedece: **SEGUIR**; **CERRAR**, sin ataques nuevos, solo confirmar e informar; **PARAR**, escribir el informe con lo que hay. Solo el usuario puede subir el tope.
+4. **Anota.** Al final, `presupuesto.py terminar`. Di en el informe cuánto se gastó del tope.
+
+El tope son puntos del límite de 5 horas: con 35 % usado y tope 10, se llega a lo más a 45 %. Se mide entre pasos y es de toda la cuenta, así que puede pasarse un poco y también cuenta lo que se gaste en otras sesiones. No prometas exactitud. Con tope, lanza los subagentes de a uno o dos: varios a la vez pueden pasarlo antes de la siguiente medición.
+
+**Sin medidor** (terminal, clave de API o si no responde): dilo. No inventes porcentajes ni uses otra vía para leer registros internos. Pídele al usuario el número de `/usage`; si no lo tiene, corre solo `controlado`, con un único grupo de ataques.
+
+**`controlado`:** ordena los cruces sin sello por daño: primero lo que pierde o altera datos (patrones 1, 2, 4 y 3), luego lo que apaga el sistema (5 y 10) y después el resto. Ataca en grupos chicos, de a uno, y sella cada grupo que resista antes de pasar al siguiente. Lo que no alcanza queda en el informe como «pendiente», y los sellos hacen que la próxima vez se siga desde ahí. La matriz abierta por tope no es una falla del ataque, pero se dice.
 
 ## La jaula (antes de atacar)
 
@@ -42,7 +61,7 @@ La meta es encontrarlo todo en **una** pasada: lo que se escapa y aparece despu�
 2. **Ataque.** Lanza los simios del nivel sobre toda la matriz, en un solo script que no se detenga en la primera falla. El script recibe qué grupo correr, para lanzar varios a la vez, cada uno en su carpeta temporal, sin pasar de la mitad de los procesadores. Parte de un caso base completo (todas las fuentes presentes y con contenido) y comprueba primero que ese caso funciona. Miles de casos cuestan casi nada dentro de un script. Mira el resultado donde lo ve la persona, no solo lo que devuelve la función. Cada simio deja sus scripts y evidencias en `jaula/_simios/<simio>/`.
 3. **Barrido.** Por cada falla, busca la misma causa en el resto del código y ataca también esos lugares. Aquí se cierra la matriz: ningún cruce queda sin resultado.
 4. **Jefe.** Repite cada falla desde cero. Lo que no se reproduce va a "sospechas", aparte. Junta duplicados por causa y ordena por daño.
-5. **Informe** con el formato de `references/informe.md`, guardado en `<proyecto>/informes-simios/AAAA-MM-DD-HHMM.md`. Con los sellos (abajo), es lo único que se escribe en el proyecto real.
+5. **Informe** con el formato de `references/informe.md`, guardado en `<proyecto>/informes-simios/AAAA-MM-DD-HHMM.md`. Con los sellos y el consumo, es lo único que se escribe en el proyecto real.
 6. Pregunta qué arreglar. Cada falla arreglada queda además como prueba permanente del proyecto, para que no vuelva. Después del arreglo se repite el mismo script de ataque completo, no solo el caso arreglado.
 7. **Aprender.** Sigue la sección de abajo antes de dar el ataque por terminado.
 

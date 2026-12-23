@@ -154,6 +154,61 @@ sellos.write_text("[3]")
 poner(bueno)
 caso("sellos: lo dañado se guarda aparte", (sellos.parent / "sellos-danado.json").read_text() == "[3]" and ver()[0] == 1)
 
+# presupuesto
+def gasto(orden, *args, cinco=35, semana=20):
+    return corre("presupuesto.py", orden, *args, "--cinco", cinco, "--semana", semana)
+
+
+h = T / "gasto"
+h.mkdir()
+est = T / "estado.json"
+c, o, _ = gasto("aviso", h, "controlado", "--tope", "10%")
+caso("presupuesto: avisa hasta dónde llega", c == 0 and "hasta 45%" in o and "sin datos" in o, o)
+caso("presupuesto: nunca propone pasar de 90%", "hasta 90%" in gasto("aviso", h, "kingkong", cinco=60)[1])
+for nombre, x in [("5 horas", dict(cinco=88)), ("semanal", dict(semana=90))]:
+    caso(f"presupuesto: sin cupo de {nombre} no parte", "NO ALCANZA" in gasto("aviso", h, "gorila", **x)[1]
+         and gasto("empezar", est, "gorila", "--tope", 30, **x)[0] != 0 and not est.exists())
+gasto("empezar", est, "controlado", "--tope", 10)
+pasos = [gasto("control", est, cinco=n)[1].split(":")[0] for n in (37, 42, 43, 45)]
+caso("presupuesto: seguir, cerrar y parar a tiempo", pasos == ["SEGUIR", "SEGUIR", "CERRAR", "PARAR"], str(pasos))
+gasto("empezar", est, "controlado", "--tope", 10)
+gasto("control", est, cinco=39)
+caso("presupuesto: si el límite se renueva, no pierde la cuenta", "7 de 10" in gasto("control", est, cinco=3)[1])
+caso("presupuesto: el semanal también frena", gasto("control", est, cinco=3, semana=90)[1].startswith("PARAR"))
+c, o, _ = gasto("terminar", est, h, cinco=4)
+caso("presupuesto: recuerda lo que costó", c == 0 and not est.exists() and "entre 8 y 8" in gasto("aviso", h, "controlado")[1], o)
+caso("presupuesto: rechaza porcentajes imposibles", all(gasto("aviso", h, "gorila", "--tope", x)[0] == 2 for x in ("101", "-1", "x", "")))
+import argparse, presupuesto
+gasto("empezar", est, "controlado", "--tope", 10)
+rotos = []
+for archivo, usar in [(est, lambda: presupuesto.control(argparse.Namespace(estado=est, cinco=36, semana=1))),
+                      (h / "informes-simios/consumo.json", lambda: presupuesto.aviso(argparse.Namespace(proyecto=h, nivel="controlado", cinco=1, semana=1, tope=None, contexto=None, reinicio="")))]:
+    (T / "muestra.json").write_bytes(archivo.read_bytes())
+    for nombre, contenido in variantes(T / "muestra.json"):
+        archivo.write_bytes(contenido)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as salida:
+                usar()
+            if not salida.getvalue().startswith(("SEGUIR", "CERRAR", "PARAR", "Simio")):
+                rotos.append(nombre)
+        except Exception as e:
+            rotos.append(f"{archivo.name} {nombre}: {e!r}")
+caso("presupuesto: un archivo dañado nunca lo detiene", not rotos, str(rotos[:3]))
+est.write_text("{")
+caso("presupuesto: si no sabe cuánto va, para", gasto("control", est)[1].startswith("PARAR"))
+
+# comun: un archivo tomado un instante no hace fallar la escritura
+import comun, threading
+tomado = T / "tomado.json"
+tomado.write_text("{}")
+f = open(tomado)
+threading.Timer(0.3, f.close).start()
+try:
+    comun.escribir(tomado, [1])
+    caso("comun: espera si otro tiene el archivo", tomado.read_text() == "[\n 1\n]", tomado.read_text())
+except PermissionError as e:
+    caso("comun: espera si otro tiene el archivo", False, str(e))
+
 # memoria: sin repetidos y cada error con algo real que lo impide
 memoria = (S.parent / "references" / "aprendizajes.md").read_text(encoding="utf-8")
 vivas = [l for l in memoria.split("## Vivas")[1].split("## Ya aprendido")[0].splitlines() if l.startswith("- ")]

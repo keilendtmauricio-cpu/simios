@@ -29,3 +29,4 @@ Máximo 10. Formato: `- AAAA-MM-DD. Qué pasó. Causa. En qué se puede converti
 | Cientos de fallas eran pocas causas | Barrido por causa, y repetir la matriz completa tras arreglar | `SKILL.md` |
 | El ataque completo tardaba demasiado | Grupos en paralelo | `SKILL.md` |
 | Se volvía a atacar lo que ya había resistido | Sellos que vencen solo si algo cambia | `scripts/sellos.py` |
+| Guardar fallaba si otro programa tomaba el archivo un instante | Se espera hasta un segundo antes de rendirse | `scripts/comun.py` |

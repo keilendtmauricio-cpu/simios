@@ -31,9 +31,28 @@ Solo actúan cuando tú los llamas. Abre Claude Code en tu proyecto y escribe:
 | Escribes | Qué pasa |
 |---|---|
 | `/simios` | **Chimpancé:** revisión rápida de lo principal |
+| `/simios controlado 10%` | **Controlado:** gasta a lo más ese porcentaje. Parte por lo más dañino y la próxima vez sigue donde quedó |
 | `/simios gorila` | La tropa completa, con varios agentes |
 | `/simios kingkong` | Todo, sin confiar en ataques anteriores. Gasta muchos tokens y pide confirmación |
-| `/simios gorila los respaldos` | El nivel que quieras, sobre una parte |
+| `/simios gorila 25% los respaldos` | Cualquier nivel, con tope y sobre una parte |
+
+## Cuánto gastan
+
+Antes de partir te muestran cuánto llevas usado de tu plan y hasta dónde llegaría el ataque:
+
+```text
+Simio: controlado
+Tu plan ahora: 35% usado del límite de 5 horas (se renueva en 1h 36m), 35% del semanal
+Costo esperado: sin datos todavía; este ataque será el primero en medirse
+Tope pedido: 10 puntos, o sea hasta 45% del límite de 5 horas
+```
+
+- **Tú pones el tope.** Si no lo pones, te proponen uno y preguntan.
+- **Al 80 % del tope** dejan de atacar y usan el resto para confirmar e informar.
+- **Nunca siguen** si llevas 90 % de tu límite de 5 horas o del semanal.
+- **Aprenden lo que cuesta:** cada ataque queda anotado en tu proyecto y mejora la próxima estimación.
+
+El tope no es exacto: se mide entre pasos y sobre toda tu cuenta. El porcentaje se lee en la app de escritorio de Claude; en la terminal te pedirán el número de `/usage`.
 
 ## La tropa
 
@@ -120,6 +139,7 @@ git clone https://github.com/keilendtmauricio-cpu/simios.git ~/.claude/skills/si
 | `scripts/venenos.py` | Textos y archivos venenosos |
 | `scripts/martillo.py` | Repite un comando cientos de veces |
 | `scripts/sellos.py` | Recuerda lo que ya resistió |
+| `scripts/presupuesto.py` | Avisa, controla y anota el gasto |
 | `scripts/autoprueba.py` | Los simios atacándose a sí mismos |
 
 ## Lo que no prometen

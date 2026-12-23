@@ -3,7 +3,7 @@
 Lenguaje simple, sin jerga. Primero lo que importa.
 
 ## Resumen
-Tres líneas: veredicto (se puede entregar / no se puede entregar), cuántas fallas por gravedad, cuántos casos se corrieron.
+Tres líneas: veredicto (se puede entregar / no se puede entregar), cuántas fallas por gravedad, cuántos casos se corrieron. Al final, lo gastado contra el tope.
 
 ## Fallas
 Ordenadas por gravedad:
@@ -25,7 +25,7 @@ Cada hallazgo:
 Lo que ocurrió una vez y no se pudo repetir.
 
 ## Cobertura
-La matriz: entradas contra patrones, con «resistió», «falló», «sellado» (fecha) o «no aplica».
+La matriz: entradas contra patrones, con «resistió», «falló», «sellado» (fecha), «pendiente» (no alcanzó el tope) o «no aplica».
 
 ## No atacado
 Qué quedó fuera y por qué.
