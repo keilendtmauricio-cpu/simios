@@ -129,3 +129,5 @@ Ningún QA encuentra todo. Los simios dicen qué atacaron y qué no, y un sello 
 ---
 
 Creado por Mauricio Alarcón Keilendt, con Claude.
+
+Licencia [MIT](LICENSE): puedes usarlo, modificarlo y compartirlo, también en proyectos comerciales, si conservas el aviso de autoría. Se entrega sin garantía.
