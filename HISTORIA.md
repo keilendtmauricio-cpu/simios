@@ -2,6 +2,12 @@
 
 Cada versión nació de algo que salió mal. Lo más nuevo va arriba.
 
+## 7.0 · 23-12-2026 · Saber si el arreglo sirvió
+- **Problema:** el ataque decía qué estaba roto, pero nadie medía si arreglarlo había funcionado. Dos arreglos quedaron cortos porque se pusieron en un camino y no en sus hermanos.
+- **Cambio:** `presupuesto.py arreglado` anota el antes y el después del mismo ataque. Al arreglar se listan todos los caminos de la causa, y cada prueba nueva debe fallar con el código anterior.
+- **Dos patrones nuevos:** «lo secundario bota lo principal» y «lo dañado desaparece sin aviso». Y una lista de fallas que no valen, para no dar falsas alarmas.
+- **Resultado:** las 17 fallas arregladas. El mismo ataque pasó de 714 casos con falla a 2, y ninguno de los 2 afecta a la persona.
+
 ## 6.0 · 23-12-2026 · Cuánto tardan y con qué modelo
 - **Problema:** no se sabía cuánto demora un ataque ni con qué modelo se hizo. Y la jaula dejó fuera una parte del programa porque su carpeta se llamaba «datos».
 - **Cambio:** cada ataque anota tiempo, modelo, casos y fallas, y el aviso muestra lo que tardó el anterior. Nacen las [estadísticas](references/estadisticas.md). La jaula reconoce una carpeta de código aunque tenga nombre de datos.

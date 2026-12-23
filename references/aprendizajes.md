@@ -31,3 +31,8 @@ Máximo 10. Formato: `- AAAA-MM-DD. Qué pasó. Causa. En qué se puede converti
 | Se volvía a atacar lo que ya había resistido | Sellos que vencen solo si algo cambia | `scripts/sellos.py` |
 | Guardar fallaba si otro programa tomaba el archivo un instante | Se espera hasta un segundo antes de rendirse | `scripts/comun.py` |
 | La jaula dejó fuera una parte del programa porque su carpeta se llamaba «datos» | Si git sigue código en ella, entra; los datos siguen fuera | `scripts/autoprueba.py` |
+| Un arreglo se puso en un camino y faltó en sus hermanos | Se listan todos los caminos de la causa antes de arreglar | `SKILL.md` |
+| Se marcó como falla una regla que el sistema no tenía | «Una falla que no vale»: lo esperado sale del sistema | `references/patrones.md` |
+| Una prueba de pantalla falló solo porque el equipo estaba ocupado | Se espera a que algo ocurra, y al agotarse dice dónde quedó | `references/tropa.md` |
+| Un caso nuevo de la autoprueba pasaba siempre y no comprobaba nada | Toda prueba nueva debe fallar antes del arreglo | `SKILL.md` |
+| No quedaba registro de si los arreglos habían servido | Se anota el antes y el después del mismo ataque | `scripts/presupuesto.py` |

@@ -62,7 +62,12 @@ La meta es encontrarlo todo en **una** pasada: lo que se escapa y aparece despu�
 3. **Barrido.** Por cada falla, busca la misma causa en el resto del código y ataca también esos lugares. Aquí se cierra la matriz: ningún cruce queda sin resultado.
 4. **Jefe.** Repite cada falla desde cero. Lo que no se reproduce va a "sospechas", aparte. Junta duplicados por causa y ordena por daño.
 5. **Informe** con el formato de `references/informe.md`, guardado en `<proyecto>/informes-simios/AAAA-MM-DD-HHMM.md`. Con los sellos y el consumo, es lo único que se escribe en el proyecto real.
-6. Pregunta qué arreglar. Cada falla arreglada queda además como prueba permanente del proyecto, para que no vuelva. Después del arreglo se repite el mismo script de ataque completo, no solo el caso arreglado.
+6. Pregunta qué arreglar. Al arreglar:
+   - Antes de tocar nada, lista todos los caminos que pasan por esa causa (crear, guardar, respaldar, exportar) y arréglalos juntos.
+   - Cada falla queda como prueba permanente del proyecto. Córrela también contra el código anterior: ahí debe fallar. Si pasa en los dos, no prueba nada.
+   - Repite el mismo script de ataque completo sobre una copia fresca, no solo el caso arreglado.
+   - Anota el resultado con `presupuesto.py arreglado <proyecto> --arregladas N --antes N --despues N --minutos N`. «Antes» y «después» son casos con falla del mismo ataque. Lo que no mediste, no lo pongas.
+   - Prueba lo que la persona usa de verdad: el programa construido y su instalador, no solo el código.
 7. **Aprender.** Sigue la sección de abajo antes de dar el ataque por terminado.
 
 ## Cuándo parar

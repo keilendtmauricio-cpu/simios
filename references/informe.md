@@ -29,3 +29,6 @@ La matriz: entradas contra patrones, con «resistió», «falló», «sellado» 
 
 ## No atacado
 Qué quedó fuera y por qué.
+
+## Arreglado después
+Se agrega cuando se arregla: qué fallas, cuántas pruebas nuevas, y los casos con falla antes y después del mismo ataque. También lo que quedó sin explicar.

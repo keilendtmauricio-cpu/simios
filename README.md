@@ -8,6 +8,8 @@
 
 Habilidad para [Claude Code](https://claude.com/claude-code) · [Historia](HISTORIA.md) · [Lo que han aprendido](references/aprendizajes.md) · [Estadísticas](references/estadisticas.md)
 
+[![Versión](https://img.shields.io/github/v/release/keilendtmauricio-cpu/simios?label=versi%C3%B3n)](https://github.com/keilendtmauricio-cpu/simios/releases) [![Licencia](https://img.shields.io/github/license/keilendtmauricio-cpu/simios?label=licencia)](LICENSE)
+
 </div>
 
 ## Para qué sirve
@@ -54,15 +56,29 @@ Tope pedido: 10 puntos, o sea hasta 45% del límite de 5 horas
 
 El tope no es exacto: se mide entre pasos y sobre toda tu cuenta. El porcentaje se lee en la app de escritorio de Claude; en la terminal te pedirán el número de `/usage`.
 
-## Cuánto demoran
+## Resultados
 
-Primer ataque medido de principio a fin, sobre una app de escritorio en Python de 12.934 líneas que pasaba sus 552 pruebas:
+Medidos en una app de escritorio en Python de 12.934 líneas. Sus 552 pruebas propias pasaban todas.
 
-| Nivel | Modelo | Tiempo | Casos | Fallas | Gasto |
-|---|---|---|---|---|---|
-| `controlado 10%` | Claude Opus 5.6 | **13 min** | 10.182 | 17, de ellas 4 críticas | 4 de 10 puntos (plan Pro) |
+| | |
+|---|---|
+| **Fallas encontradas** | 17, de ellas 4 críticas |
+| **Tiempo del ataque** | 13 minutos, con 10.182 casos |
+| **Modelo** | Claude Opus 5.6 |
+| **Gasto** | 4 puntos del límite de 5 horas (plan Pro), de un tope de 10 |
+| **Después de arreglar** | el mismo ataque pasó de 714 casos con falla a 2, sin efecto para la persona |
 
-De esos 13 minutos, 4 fueron leer el proyecto y preparar los ataques, 6 atacar y repetir cada falla, y 3 escribir el informe. Es un solo proyecto: el tuyo puede tardar más o menos. Los próximos se suman en [estadísticas](references/estadisticas.md).
+Es una sola app con todo medido: la tuya puede dar otros números. El detalle y los próximos ataques están en [estadísticas](references/estadisticas.md).
+
+### Qué tipo de cosas encuentran
+
+Fallas reales de ese ataque, ya arregladas:
+
+- **Guardar borraba el trabajo.** Si el archivo estaba ocupado un instante, la pantalla quedaba en blanco y el siguiente guardado escribía ese vacío encima.
+- **Las notas desaparecían.** Un archivo que no se podía leer se tomaba por vacío, y al agregar una nota se perdían las demás.
+- **Un archivo dañado lo detenía todo.** El programa quedaba en «Cargando…» para siempre.
+- **En enero se perdía el documento del año anterior.** La numeración vuelve a empezar y el archivo no llevaba el año.
+- **Una respuesta buena se botaba** porque falló un contador que nadie mira.
 
 ## La tropa
 
@@ -89,13 +105,16 @@ flowchart TD
     F -- No --> H[Barrido de la misma causa]
     H --> I[Informe]
     I --> J[Tú decides qué arreglar]
-    J --> E
+    J --> K[Arreglo con su prueba]
+    K --> L[Mismo ataque: antes y después]
+    L --> E
 ```
 
 1. **La jaula.** Trabajan sobre una copia, sin tus claves ni tus datos reales. Es una copia, no un muro: antes de ejecutar algo revisan si el programa toca servicios o carpetas de fuera.
 2. **La matriz.** Cruzan cada entrada del sistema con los [patrones de falla](references/patrones.md) ya conocidos. Se piensa todo antes, para encontrarlo en una pasada.
 3. **El ataque.** Scripts con cientos o miles de casos, siempre con un caso de control que debe salir bien.
 4. **El informe.** Solo fallas repetidas, ordenadas por daño, y también lo que no se atacó.
+5. **El arreglo, si tú lo pides.** Cada falla deja una prueba que falla con el código anterior. Luego se repite el mismo ataque y se compara.
 
 ## Lo que ya está bueno se deja en paz
 
@@ -144,13 +163,13 @@ git clone https://github.com/keilendtmauricio-cpu/simios.git ~/.claude/skills/si
 | [`references/tropa.md`](references/tropa.md) | Qué hace cada simio |
 | [`references/aprendizajes.md`](references/aprendizajes.md) | La memoria |
 | [`references/informe.md`](references/informe.md) | El formato del informe |
-| [`references/estadisticas.md`](references/estadisticas.md) | Tiempo, modelo, casos y fallas de cada ataque medido |
+| [`references/estadisticas.md`](references/estadisticas.md) | Tiempo, modelo, casos, fallas, y el antes y después de arreglar |
 | `scripts/jaula.py` | Hace la copia segura |
 | `scripts/deformar.py` | Daña un archivo de todas las formas posibles |
 | `scripts/venenos.py` | Textos y archivos venenosos |
 | `scripts/martillo.py` | Repite un comando cientos de veces |
 | `scripts/sellos.py` | Recuerda lo que ya resistió |
-| `scripts/presupuesto.py` | Avisa, controla y anota el gasto |
+| `scripts/presupuesto.py` | Avisa, controla y anota el gasto, y si el arreglo sirvió |
 | `scripts/autoprueba.py` | Los simios atacándose a sí mismos |
 
 ## Lo que no prometen

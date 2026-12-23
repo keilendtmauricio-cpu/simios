@@ -194,6 +194,20 @@ gasto("terminar", est, h, "--modelo", "Modelo de prueba", "--casos", 1200, "--fa
 caso("presupuesto: recuerda modelo, casos y tiempo", {"modelo": "Modelo de prueba", "casos": 1200, "fallas": 3}.items()
      <= json.loads((h / "informes-simios/consumo.json").read_text(encoding="utf-8"))[-1].items()
      and "min con Modelo de prueba" in gasto("aviso", h, "controlado")[1])
+c, o, _ = corre("presupuesto.py", "arreglado", h, "--arregladas", 2, "--antes", 714, "--despues", 0, "--minutos", 12)
+ultimo = json.loads((h / "informes-simios/consumo.json").read_text(encoding="utf-8"))[-1]
+caso("presupuesto: recuerda qué pasó después de arreglar", c == 0 and ultimo.get("arreglo") == {"arregladas": 2, "antes": 714, "despues": 0, "minutos": 12}
+     and ultimo["casos"] == 1200 and "| 714 | 0 | 12 min |" in o and "Modelo de prueba" in o, o)
+corre("presupuesto.py", "arreglado", h, "--despues", 1)
+ultimo = json.loads((h / "informes-simios/consumo.json").read_text(encoding="utf-8"))[-1]
+caso("presupuesto: completar un dato no borra los demás", ultimo.get("arreglo", {}).get("antes") == 714 and ultimo["arreglo"]["despues"] == 1, str(ultimo))
+(T / "sin_ataques").mkdir()
+caso("presupuesto: sin ataques no inventa un arreglo", corre("presupuesto.py", "arreglado", T / "sin_ataques", "--antes", 5)[0] == 1
+     and not (T / "sin_ataques/informes-simios").exists())
+(T / "a_medias/informes-simios").mkdir(parents=True)
+(T / "a_medias/informes-simios/consumo.json").write_text('[{"nivel": "gorila", "gastado": 5}]')
+c, o, _ = corre("presupuesto.py", "arreglado", T / "a_medias", "--antes", 9)
+caso("presupuesto: lo que no se midió no se inventa", c == 0 and "| 9 | sin medir | sin medir |" in o, o)
 caso("presupuesto: rechaza porcentajes imposibles", all(gasto("aviso", h, "gorila", "--tope", x)[0] == 2 for x in ("101", "-1", "x", "")))
 import argparse, presupuesto
 gasto("empezar", est, "controlado", "--tope", 10)

@@ -4,6 +4,7 @@
   presupuesto.py empezar  <estado.json> <nivel> --cinco 35 --semana 20 --tope 10
   presupuesto.py control  <estado.json> --cinco 38 --semana 20      -> SEGUIR, CERRAR o PARAR
   presupuesto.py terminar <estado.json> <proyecto> --cinco 41 --semana 21 [--modelo "Claude Opus 5.6" --casos 900 --fallas 4]
+  presupuesto.py arreglado <proyecto> --arregladas 4 --antes 120 --despues 0 [--minutos 12]  -> filas para estadisticas.md
 
 Los números son los porcentajes usados del plan, tal como los muestra la app. El tope son puntos del límite de 5 horas:
 con 35 % usado y tope 10, el ataque llega a lo más a 45 %. Lo que costó queda en <proyecto>/informes-simios/consumo.json.
@@ -135,6 +136,26 @@ def terminar(a):
     print(f"Gastó {e['gastado']} de {e['tope']} puntos en {minutos} min")
 
 
+def arreglado(a):
+    """Qué pasó al repetir el mismo ataque después de arreglar. Se agrega al último ataque; lo que no se da, no se cambia."""
+    ruta = consumo_de(a.proyecto)
+    ataques, danado = leer_consumo(ruta)
+    if not ataques:
+        sys.exit("No hay un ataque anotado en este proyecto: no se anota nada")
+    x = ataques[-1]
+    x.update({k: v for k, v in (("modelo", a.modelo.strip()), ("casos", a.casos), ("fallas", a.fallas)) if v not in (None, "")})
+    antes = x.get("arreglo") if isinstance(x.get("arreglo"), dict) else {}
+    x["arreglo"] = antes | {k: v for k in ("arregladas", "antes", "despues", "minutos") if (v := getattr(a, k)) is not None}
+    if danado:
+        reemplazar(ruta, ruta.with_name("consumo-danado.json"))
+    escribir(ruta, ataques)
+    ver = lambda d, k, unidad="": f"{d[k]}{unidad}" if k in d else "sin medir"
+    r = x["arreglo"]
+    print("Filas para references/estadisticas.md. Completa los «…» sin nombrar el proyecto:")
+    print(f"| {ver(x, 'fecha')} | {x['nivel']} | … | … | {ver(x, 'modelo')} | {ver(x, 'minutos', ' min')} | {ver(x, 'casos')} | {ver(x, 'fallas')} | {x['gastado']} puntos |")
+    print(f"| {ver(x, 'fecha')} | … | {ver(r, 'arregladas')} de {ver(x, 'fallas')} | {ver(r, 'antes')} | {ver(r, 'despues')} | {ver(r, 'minutos', ' min')} |")
+
+
 def main():
     sys.stdout.reconfigure(errors="replace")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -154,8 +175,13 @@ def main():
         if nombre == "aviso":
             o.add_argument("--contexto", type=porcentaje)
             o.add_argument("--reinicio", default="")
+    o = ordenes.add_parser("arreglado")
+    o.add_argument("proyecto", type=Path)
+    o.add_argument("--modelo", default="")
+    for x in ("casos", "fallas", "arregladas", "antes", "despues", "minutos"):
+        o.add_argument(f"--{x}", type=cantidad)
     a = p.parse_args()
-    {"aviso": aviso, "empezar": empezar, "control": control, "terminar": terminar}[a.orden](a)
+    {"arreglado": arreglado, "aviso": aviso, "empezar": empezar, "control": control, "terminar": terminar}[a.orden](a)
 
 
 if __name__ == "__main__":

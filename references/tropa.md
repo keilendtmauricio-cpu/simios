@@ -17,6 +17,7 @@ Falla: se cae, se cuelga, muestra un error técnico, o acepta basura en silencio
 Doble y triple envío, pasos fuera de orden, cancelar a la mitad, cerrar mientras guarda, volver atrás, teclas al azar, cambiar de pantalla con una tarea en curso.
 Llama a las funciones por debajo de la interfaz cuando se pueda (miles de secuencias al azar con semilla fija, para poder repetirlas). Luego confirma en la interfaz real las fallas halladas.
 Para web, usa el navegador integrado. Para escritorio con vista web, prueba la vista en el navegador con un puente falso.
+En pantalla espera a que algo ocurra, nunca un tiempo fijo. Si se agota la espera, registra dónde quedó: una prueba que solo dice «no terminó» no se puede investigar.
 
 ## Pesado (volumen y resistencia)
 Multiplica los datos por 10, 100 y 1000. Repite la operación principal cientos de veces en el mismo proceso. Mide tiempo y memoria.
