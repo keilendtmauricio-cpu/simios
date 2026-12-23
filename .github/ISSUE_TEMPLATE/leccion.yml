@@ -1,0 +1,37 @@
+name: Enviar una lección
+description: Algo que los simios aprendieron contigo y que le serviría a cualquiera
+title: "Lección: "
+labels: ["leccion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Esto es público. Cuéntalo en general, sin código, enlaces, rutas ni nombres de personas, empresas o proyectos.
+        Si no es una lección, sino un error de los simios, también sirve.
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué pasó
+      description: Qué falla se escapó, qué falsa alarma dieron o qué no supieron hacer.
+      placeholder: La prueba dio por bueno un archivo que ni siquiera se había leído.
+    validations:
+      required: true
+  - type: textarea
+    id: causa
+    attributes:
+      label: Por qué pasó
+    validations:
+      required: true
+  - type: textarea
+    id: impide
+    attributes:
+      label: Qué lo habría evitado
+    validations:
+      required: false
+  - type: checkboxes
+    id: permiso
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: No trae datos privados, y acepto que se publique con la licencia MIT de este repositorio.
+          required: true

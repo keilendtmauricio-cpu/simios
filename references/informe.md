@@ -5,6 +5,14 @@ Lenguaje simple, sin jerga. Primero lo que importa.
 ## Resumen
 Tres líneas: veredicto (se puede entregar / no se puede entregar), cuántas fallas por gravedad, cuántos casos se corrieron. Al final, el tiempo, el modelo y lo gastado contra el tope.
 
+## Para decidir
+Lo único que la persona tiene que mirar. Una fila por causa, a lo más cinco; el resto se resume en una línea.
+
+| Causa | Qué se pierde | Fallas que resuelve | Recomendación |
+|---|---|---|---|
+
+Recomendación: «arreglar ahora», «puede esperar» o «dejar así», con su motivo.
+
 ## Fallas
 Ordenadas por gravedad:
 - **Crítica**: pierde o daña datos, o entrega resultados falsos.
@@ -15,6 +23,7 @@ Ordenadas por gravedad:
 Cada hallazgo:
 
 ### [Gravedad] Título en una frase
+- **Patrón:** uno solo, según «Cuál es»
 - **Qué pasa:** 
 - **Cómo repetirlo:** pasos o comando exacto, con su semilla si la hay
 - **Se esperaba:** 

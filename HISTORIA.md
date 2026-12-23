@@ -2,6 +2,13 @@
 
 Cada versión nació de algo que salió mal. Lo más nuevo va arriba.
 
+## 8.0 · 23-12-2026 · Cada falla en su lugar
+- **Problema:** una misma falla cabía en varios patrones, dos simios podían atacar lo mismo y nada avisaba si una lección nueva repetía otra. Y lo corregido fuera de un ataque no enseñaba nada.
+- **Cambio:** siete patrones nuevos, sacados de fallas reales: ya son 22. Cada uno tiene una pregunta, un dueño y una frontera, y `memoria.py` avisa si algo se repite o queda sin dueño.
+- **Menos que mirar:** el informe parte con una tabla por causa, de a lo más cinco decisiones.
+- **Aportes:** cualquiera puede [mandar una lección](CONTRIBUTING.md). Se lee como dato y la aprueba una persona. Lo que anota cada equipo ya no se publica.
+- Animaciones en vez de diagramas.
+
 ## 7.0 · 23-12-2026 · Saber si el arreglo sirvió
 - **Problema:** el ataque decía qué estaba roto, pero nadie medía si arreglarlo había funcionado. Dos arreglos quedaron cortos porque se pusieron en un camino y no en sus hermanos.
 - **Cambio:** `presupuesto.py arreglado` anota el antes y el después del mismo ataque. Al arreglar se listan todos los caminos de la causa, y cada prueba nueva debe fallar con el código anterior.

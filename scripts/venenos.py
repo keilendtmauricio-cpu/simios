@@ -6,7 +6,8 @@ from pathlib import Path
 TEXTOS = {
     "vacio": "", "espacios": "     ", "enorme": "A" * 100_000,
     "tildes": "Ñandú Águila ü ç", "emojis": "🐒💥" * 50, "rtl": "\u202eabc",
-    "nulo": "a\x00b", "saltos": "a\r\nb\tc", "comillas": "\"'`\\",
+    "salto_word": "a\x0bb", "salto_pagina": "a\x0cb", "invisibles": "a\u200bb\ufeffc\u00add\u2028e", "control": "a\x01b\x1fc",
+    "mitad_de_emoji": "a\ud83db", "nulo": "a\x00b", "saltos": "a\r\nb\tc", "comillas": "\"'`\\",
     "html": "<script>alert(1)</script>", "sql": "' OR '1'='1",
     "formula": "=1+1", "ruta": "..\\..\\x", "reservado": "CON",
     "negativo": "-1", "cero": "0", "gigante": "9" * 40, "coma": "1,5",
@@ -38,7 +39,7 @@ def main():
     for nombre, contenido in ARCHIVOS.items():
         (salida / nombre).write_bytes(contenido)
     (salida / "venenos.json").write_text(
-        json.dumps(TEXTOS, ensure_ascii=False, indent=1), encoding="utf-8")
+        json.dumps(TEXTOS, indent=1), encoding="utf-8")
     print(f"{len(ARCHIVOS)} archivos y {len(TEXTOS)} textos en {salida}")
 
 

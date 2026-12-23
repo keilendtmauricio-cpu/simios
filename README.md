@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="assets/simio.svg" width="170" alt="Simio de QA con una lupa">
-
 # Simios
 
 **Una tropa de simios que intenta romper tu sistema antes de que lo haga una persona.**
@@ -9,6 +7,8 @@
 Habilidad para [Claude Code](https://claude.com/claude-code) · [Historia](HISTORIA.md) · [Lo que han aprendido](references/aprendizajes.md) · [Estadísticas](references/estadisticas.md)
 
 [![Versión](https://img.shields.io/github/v/release/keilendtmauricio-cpu/simios?label=versi%C3%B3n)](https://github.com/keilendtmauricio-cpu/simios/releases) [![Licencia](https://img.shields.io/github/license/keilendtmauricio-cpu/simios?label=licencia)](LICENSE)
+
+<img src="assets/escena.svg" width="820" alt="Los simios copian un programa en una jaula, lo golpean, muestran qué se rompió y vuelven a intentarlo cuando está arreglado">
 
 </div>
 
@@ -27,6 +27,8 @@ Sirve para programas de escritorio, páginas web, API y herramientas de consola.
 | Cuando un programa guarda datos que importan | Si nada cambió desde el último ataque |
 
 ## Cómo se usa
+
+<img src="assets/consola.svg" width="820" alt="Resumen del primer ataque medido: 10.182 casos, 17 fallas, 13 minutos">
 
 Solo actúan cuando tú los llamas. Abre Claude Code en tu proyecto y escribe:
 
@@ -57,6 +59,8 @@ Tope pedido: 10 puntos, o sea hasta 45% del límite de 5 horas
 El tope no es exacto: se mide entre pasos y sobre toda tu cuenta. El porcentaje se lee en la app de escritorio de Claude; en la terminal te pedirán el número de `/usage`.
 
 ## Resultados
+
+<img src="assets/resultados.svg" width="820" alt="El mismo ataque: 714 casos con falla antes de arreglar y 2 después">
 
 Medidos en una app de escritorio en Python de 12.934 líneas. Sus 552 pruebas propias pasaban todas.
 
@@ -94,26 +98,10 @@ Fallas reales de ese ataque, ya arregladas:
 
 ## Cómo trabajan
 
-```mermaid
-flowchart TD
-    A[Copia en la jaula] --> B[Mapa y matriz]
-    B --> C{¿Tiene sello vigente?}
-    C -- Sí --> D[Se deja en paz]
-    C -- No --> E[Ataque]
-    E --> F{¿Resistió?}
-    F -- Sí --> G[Se sella]
-    F -- No --> H[Barrido de la misma causa]
-    H --> I[Informe]
-    I --> J[Tú decides qué arreglar]
-    J --> K[Arreglo con su prueba]
-    K --> L[Mismo ataque: antes y después]
-    L --> E
-```
-
 1. **La jaula.** Trabajan sobre una copia, sin tus claves ni tus datos reales. Es una copia, no un muro: antes de ejecutar algo revisan si el programa toca servicios o carpetas de fuera.
 2. **La matriz.** Cruzan cada entrada del sistema con los [patrones de falla](references/patrones.md) ya conocidos. Se piensa todo antes, para encontrarlo en una pasada.
 3. **El ataque.** Scripts con cientos o miles de casos, siempre con un caso de control que debe salir bien.
-4. **El informe.** Solo fallas repetidas, ordenadas por daño, y también lo que no se atacó.
+4. **El informe.** Parte con lo único que tienes que decidir, por causa y a lo más cinco. Después, cada falla repetida y lo que no se atacó.
 5. **El arreglo, si tú lo pides.** Cada falla deja una prueba que falla con el código anterior. Luego se repite el mismo ataque y se compara.
 
 ## Lo que ya está bueno se deja en paz
@@ -126,19 +114,20 @@ El ataque termina cuando la matriz está cerrada y no aparecen causas nuevas. Pa
 
 Un error se comete una vez. No se acumulan notas: cada error se convierte en algo que lo impide.
 
-```mermaid
-flowchart LR
-    A[Error de los simios] --> B{¿Ya está en la memoria?}
-    B -- No --> C[Lección viva]
-    B -- Volvió a pasar --> D[Se refuerza lo que debía impedirlo]
-    C --> E[Se convierte en patrón, regla, script o prueba]
-    D --> E
-    E --> F[Sale de las vivas]
-```
+1. **Se anota** en tu equipo, solo si no se sabía ya.
+2. **Se convierte** en un patrón, una regla, un script o una prueba, y sale de la lista.
+3. **Si vuelve a pasar,** se refuerza lo que debía impedirlo; no se agrega otra nota al lado.
+
+Hoy conocen **22 patrones de falla**. Cada uno tiene un solo dueño en la tropa y una pregunta que lo separa de los demás, para que una falla no se cuente dos veces. También está escrito [lo que aún no tiene patrón](references/patrones.md#lo-que-aún-no-tiene-patrón).
 
 - Las lecciones las anotan solos. Los cambios a sus reglas o scripts los aprueba una persona.
+- Lo que anotan queda en tu equipo: git lo ignora.
 - La memoria nunca guarda nombres, datos ni código de los proyectos atacados.
 - Una [autoprueba](scripts/autoprueba.py) revisa los scripts y que la memoria no tenga errores repetidos ni apunte a algo que no existe.
+
+## Comparte lo que aprendieron contigo
+
+Tus simios aprenden solo en tu equipo; nada se envía solo. Si una lección le sirve a cualquiera, [mándala](CONTRIBUTING.md): se compara con lo que ya se sabe, una persona la aprueba y llega a todos con la siguiente versión.
 
 ## Instalar
 
@@ -169,6 +158,7 @@ git clone https://github.com/keilendtmauricio-cpu/simios.git ~/.claude/skills/si
 | `scripts/venenos.py` | Textos y archivos venenosos |
 | `scripts/martillo.py` | Repite un comando cientos de veces |
 | `scripts/sellos.py` | Recuerda lo que ya resistió |
+| `scripts/memoria.py` | Evita lecciones repetidas y revisa las que mandan otras personas |
 | `scripts/presupuesto.py` | Avisa, controla y anota el gasto, y si el arreglo sirvió |
 | `scripts/autoprueba.py` | Los simios atacándose a sí mismos |
 

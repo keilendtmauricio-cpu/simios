@@ -41,6 +41,22 @@ Los 2 casos que quedan en la primera no afectan a la persona: uno pierde una cue
 
 Repetir el ataque completo, con hasta cinco grupos a la vez, tomó 74 segundos.
 
+### Qué tipo de falla aparece más
+
+Las 24 fallas de los dos ataques, cada una en un solo [patrón](patrones.md).
+
+| Patrón | Fallas |
+|---|---|
+| 4. Lo malo reemplaza a lo bueno | 4 |
+| 3. Se guarda con un solo evento | 3 |
+| 6. Error técnico a la vista | 3 |
+| 2. Cambios a medias | 2 |
+| 5. Válido por fuera, malo por dentro | 2 |
+| 12. Lo que no se pudo leer se toma por vacío | 2 |
+| 1, 9, 10, 11, 13, 14, 15 y 16 | 1 cada uno |
+
+Los patrones 7 y 8, y del 17 al 22, vienen de correcciones hechas fuera de estos ataques.
+
 ### Las pruebas que quedaron
 
 | | Antes del ataque | Después |

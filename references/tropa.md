@@ -1,6 +1,6 @@
 # La tropa
 
-Las listas son el piso. Con `mapa.md` en la mano, inventa ataques propios del sistema.
+Cada patrón tiene un solo dueño, en la tabla «Cuál es» de `patrones.md`: ataca los tuyos y no los de otro. Las listas de aquí son el piso. Con `mapa.md` en la mano, inventa ataques propios del sistema.
 
 Herramientas, en `scripts/` de esta habilidad:
 - `venenos.py <carpeta>`: genera textos en `venenos.json` y archivos dañados.
