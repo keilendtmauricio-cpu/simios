@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Simio de QA con una lupa">
+  <rect width="512" height="512" rx="112" fill="#12372a"/>
+  <!-- orejas -->
+  <g fill="#7a4a2b"><circle cx="92" cy="236" r="56"/><circle cx="420" cy="236" r="56"/></g>
+  <g fill="#e9b98a"><circle cx="92" cy="236" r="31"/><circle cx="420" cy="236" r="31"/></g>
+  <!-- cabeza y mechón -->
+  <path d="M232 92c-8-26 6-44 26-50-6 14 0 22 8 28 6-12 18-18 32-16-10 10-10 24-6 38z" fill="#7a4a2b"/>
+  <ellipse cx="256" cy="244" rx="160" ry="164" fill="#7a4a2b"/>
+  <!-- cara -->
+  <path d="M256 168c-28-34-112-28-112 48 0 34 16 54 32 66-16 14-24 32-24 50 0 48 48 78 104 78s104-30 104-78c0-18-8-36-24-50 16-12 32-32 32-66 0-76-84-82-112-48z" fill="#e9b98a"/>
+  <!-- ojo libre -->
+  <circle cx="200" cy="232" r="25" fill="#fff"/><circle cx="206" cy="234" r="13" fill="#1d1410"/><circle cx="211" cy="228" r="4.5" fill="#fff"/>
+  <path d="M168 194q30-22 58-6" fill="none" stroke="#4a2a17" stroke-width="11" stroke-linecap="round"/>
+  <!-- nariz y boca -->
+  <ellipse cx="242" cy="298" rx="8" ry="6" fill="#4a2a17"/><ellipse cx="270" cy="298" rx="8" ry="6" fill="#4a2a17"/>
+  <path d="M194 340q62 48 124 0" fill="none" stroke="#4a2a17" stroke-width="11" stroke-linecap="round"/>
+  <!-- lupa con ojo agrandado -->
+  <path d="M362 296l66 84" stroke="#f5c451" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="318" cy="234" r="70" fill="#dff5ea"/>
+  <circle cx="314" cy="236" r="42" fill="#fff"/><circle cx="320" cy="238" r="24" fill="#1d1410"/><circle cx="329" cy="228" r="8" fill="#fff"/>
+  <circle cx="318" cy="234" r="70" fill="none" stroke="#f5c451" stroke-width="17"/>
+  <path d="M276 206q12-20 32-26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+</svg>

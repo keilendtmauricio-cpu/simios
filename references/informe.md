@@ -25,7 +25,7 @@ Cada hallazgo:
 Lo que ocurrió una vez y no se pudo repetir.
 
 ## Cobertura
-La matriz: entradas contra patrones, con «resistió», «falló» o «no aplica».
+La matriz: entradas contra patrones, con «resistió», «falló», «sellado» (fecha) o «no aplica».
 
 ## No atacado
 Qué quedó fuera y por qué.

@@ -1,0 +1,22 @@
+# Historia de los simios
+
+Cada versión nació de algo que salió mal. Lo más nuevo va arriba.
+
+## 4.0 · 23-12-2026 · Saber cuándo parar
+- **Problema:** nada les decía que algo ya estaba bueno, así que cada ataque partía de cero. Y las lecciones repetían lo que ya estaba en las reglas.
+- **Cambio:** sellos que vencen solo si algo cambia, regla para terminar el ataque y memoria en la que cada error se convierte en algo que lo impide.
+- La autoprueba también vigila la memoria. Portada, icono e historia.
+
+## 3.0 · 23-12-2026 · Todo en una pasada
+- **Problema:** el primer ataque real dio por buenas tres partes que sí fallaban. Miró la respuesta interna y no la pantalla, con pocos casos elegidos a mano.
+- **Cambio:** matriz de entradas contra patrones, `deformar.py` para generar todas las variantes y barrido de la misma causa. La jaula respeta lo que git ignora y deja fuera los datos.
+- **Resultado:** 3.045 casos sobre el mismo sistema, con 642 fallos. Después de arreglar las causas, ninguno.
+
+## 2.0 · 23-12-2026 · Primer sistema real
+- Encontraron 7 fallas que las 51 pruebas propias de ese sistema no veían. La peor: no se podía restaurar un respaldo si la base estaba dañada.
+- **Aprendido:** todo ataque lleva un caso de control. Una prueba mal armada casi se informa como falla.
+
+## 1.0 · 23-12-2026 · Los simios se atacan a sí mismos
+- Nace la tropa, con jaula, venenos y martillo.
+- Antes de usarla se atacó a sí misma: fallaban 23 de 29 casos. La jaula dejaba pasar claves y una herramienta podía sobrescribir archivos. Quedó en 30 de 30.
+- Nacen la memoria de errores y la autoprueba.

@@ -103,6 +103,65 @@ caso("deformar: muestra inválida", c != 0 and limpio(o) and not (T / "def3").ex
 c, o, _ = corre("deformar.py", T / "cero.bin", T / "def4")
 caso("deformar: muestra vacía", c == 0 and limpio(o), o)
 
+# sellos
+sys.path.insert(0, str(S))
+from deformar import variantes
+q = T / "sellado"
+q.mkdir()
+(q / "a.py").write_bytes(b"uno\ndos\n")
+(q / "b.py").write_text("b")
+sellos = q / "informes-simios" / "sellos.json"
+
+
+def poner(*cruces):
+    (T / "r.json").write_text(json.dumps(cruces), encoding="utf-8")
+    return corre("sellos.py", "poner", q, T / "r.json")
+
+
+def ver():
+    o = corre("sellos.py", "ver", q)[1]
+    return o.split("VENCIDOS")[0].count(" x patr"), o
+
+
+bueno = {"entrada": "x", "patron": 5, "casos": 9, "archivos": ["a.py"]}
+otro = {**bueno, "entrada": "y", "archivos": ["b.py"]}
+c, o, _ = poner(bueno, otro)
+caso("sellos: lo sellado queda vigente", c == 0 and ver()[0] == 2, o)
+original = sellos.read_bytes()
+(q / "a.py").write_bytes(b"uno\r\ndos\r\n")
+caso("sellos: cambiar solo los fines de línea no vence", ver()[0] == 2)
+(q / "a.py").write_text("otra cosa")
+caso("sellos: vence solo lo que cambió", ver()[0] == 1, ver()[1])
+poner(bueno)
+caso("sellos: atacar de nuevo renueva sin duplicar", ver()[0] == 2 and len(json.loads(sellos.read_text(encoding="utf-8"))) == 2)
+antes = sellos.read_bytes()
+for nombre, malo in [("archivo ajeno", {**bueno, "archivos": ["../r.json"]}), ("archivo que no existe", {**bueno, "archivos": ["no.py"]}),
+                     ("patrón que no existe", {**bueno, "patron": 999}), ("sin casos", {**bueno, "casos": 0})]:
+    c, o, _ = poner({**bueno, "entrada": "z"}, malo)
+    caso(f"sellos: rechaza {nombre} y no sella nada", c != 0 and limpio(o) and sellos.read_bytes() == antes, o)
+import contextlib, io, sellos as modulo
+rotos = []
+(T / "muestra.json").write_bytes(antes)
+for nombre, contenido in variantes(T / "muestra.json"):
+    sellos.write_bytes(contenido)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            modulo.ver(q, sellos)
+    except Exception as e:
+        rotos.append(f"{nombre}: {e!r}")
+caso("sellos: un archivo dañado nunca lo detiene", not rotos, str(rotos[:3]))
+sellos.write_text("[3]")
+poner(bueno)
+caso("sellos: lo dañado se guarda aparte", (sellos.parent / "sellos-danado.json").read_text() == "[3]" and ver()[0] == 1)
+
+# memoria: sin repetidos y cada error con algo real que lo impide
+memoria = (S.parent / "references" / "aprendizajes.md").read_text(encoding="utf-8")
+vivas = [l for l in memoria.split("## Vivas")[1].split("## Ya aprendido")[0].splitlines() if l.startswith("- ")]
+filas = [[x.strip() for x in l.strip("|").split("|")] for l in memoria.split("## Ya aprendido")[1].splitlines() if l.startswith("| ")][1:]
+caso("memoria: a lo más 10 lecciones vivas", len(vivas) <= 10, str(len(vivas)))
+caso("memoria: ningún error repetido", len({f[0].lower() for f in filas}) == len(filas))
+caso("memoria: cada error apunta a algo que existe", filas and all(len(f) == 3 and (S.parent / f[2].strip("`")).is_file() for f in filas), str(filas))
+
 c, o, _ = corre("jaula.py", p, T / "jaula_datos", "--con-datos")
 caso("jaula --con-datos sigue sin copiar secretos", not (T / "jaula_datos/.npmrc").exists() and (T / "jaula_datos/volcado.sql").exists(), o)
 
