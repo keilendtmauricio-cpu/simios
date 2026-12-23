@@ -50,7 +50,7 @@ Solo actúan cuando tú los llamas. Abre Claude Code en tu proyecto y escribe:
 ## Cómo trabajan
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Copia en la jaula] --> B[Mapa y matriz]
     B --> C{¿Tiene sello vigente?}
     C -- Sí --> D[Se deja en paz]
