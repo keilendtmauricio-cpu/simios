@@ -4,6 +4,7 @@ Las listas son el piso. Con `mapa.md` en la mano, inventa ataques propios del si
 
 Herramientas, en `scripts/` de esta habilidad:
 - `venenos.py <carpeta>`: genera textos en `venenos.json` y archivos dañados.
+- `deformar.py <muestra> <carpeta>`: de un archivo válido saca cientos de versiones dañadas. También se importa: `from deformar import variantes`.
 - `martillo.py`: repite un comando muchas veces y registra caídas, cuelgues y tiempos. Ver `--help`.
 
 ## Tramposo (entradas venenosas)

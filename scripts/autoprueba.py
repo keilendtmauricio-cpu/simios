@@ -76,6 +76,33 @@ c, o, _ = corre("martillo.py", "-n", 300, "-t", 10, "-o", "g.json", "--", PY, "-
 j = json.loads((T / "g.json").read_text(encoding="utf-8"))
 caso("martillo: registro acotado", len(j["detalle"]) <= 100 and j["fallas"] == 300, f"{len(j['detalle'])} detalles")
 
+# jaula: carpetas de datos y lo que git ignora
+g = T / "congit"
+for n in ("datos/estado.json", "respaldos/r.json", "local/equipo.json", "suelto.json", "src/ñandú.py", "src/privado.py"):
+    (g / n).parent.mkdir(parents=True, exist_ok=True)
+    (g / n).write_text("x")
+(g / ".gitignore").write_text("/local/\n/suelto.json\n/src/privado.py\n")
+subprocess.run(["git", "init", "-q", str(g)])
+corre("jaula.py", g, T / "jaula_git")
+quedo = {r.relative_to(T / "jaula_git").as_posix() for r in (T / "jaula_git").rglob("*") if r.is_file()}
+caso("jaula deja fuera datos e ignorados por git", quedo == {".gitignore", "src/ñandú.py"}, str(quedo))
+
+# deformar
+(T / "m.json").write_text(json.dumps({"lista": [{"id": "a"}], "n": 1}), encoding="utf-8")
+c, o, _ = corre("deformar.py", T / "m.json", T / "def")
+indice = json.loads((T / "def/_indice.json").read_text(encoding="utf-8")) if c == 0 else {}
+caso("deformar llega a los valores de adentro", {"lista/0/id quitado", "lista = 3", "vacío"} <= set(indice.values()), o)
+corre("deformar.py", T / "m.json", T / "def2")
+caso("deformar da siempre lo mismo", all((T / "def" / x).read_bytes() == (T / "def2" / x).read_bytes() for x in indice), "cambió")
+c, o, _ = corre("deformar.py", T / "m.json", v)
+caso("deformar no pisa archivos", c != 0 and limpio(o), o)
+(T / "malo.json").write_text("{")
+(T / "cero.bin").write_bytes(b"")
+c, o, _ = corre("deformar.py", T / "malo.json", T / "def3")
+caso("deformar: muestra inválida", c != 0 and limpio(o) and not (T / "def3").exists(), o)
+c, o, _ = corre("deformar.py", T / "cero.bin", T / "def4")
+caso("deformar: muestra vacía", c == 0 and limpio(o), o)
+
 c, o, _ = corre("jaula.py", p, T / "jaula_datos", "--con-datos")
 caso("jaula --con-datos sigue sin copiar secretos", not (T / "jaula_datos/.npmrc").exists() and (T / "jaula_datos/volcado.sql").exists(), o)
 
