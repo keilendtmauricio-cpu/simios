@@ -149,13 +149,6 @@ Los puntos son del límite de 5 horas del plan Pro, con Claude Opus 5.6. Tu prog
 
 **Lee los [informes completos](docs/informes.md):** qué se encontró, qué alarmas resultaron falsas y qué no se miró. Los números están en [estadísticas](references/estadisticas.md).
 
-### Lo que han encontrado
-- **Un año mal escrito inventaba alertas.** Un documento decía 2016 en vez de 2026, y el panel comparó contra diez años vacíos.
-- **Guardar borraba el trabajo.** Si el archivo estaba ocupado un instante, la pantalla quedaba en blanco y el siguiente guardado escribía ese vacío encima.
-- **No se podía restaurar justo cuando hacía falta.** Antes de recuperar, el programa intentaba respaldar la base dañada.
-- **Una corrección aparecía en otro documento** si dos archivos intercambiaban su nombre.
-- **Las notas desaparecían.** Un archivo que no se podía leer se tomaba por vacío.
-
 ## Cuánto gastan
 
 Antes de partir te muestran cuánto llevas usado de tu plan y hasta dónde llegaría el ataque:
