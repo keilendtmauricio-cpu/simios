@@ -1,6 +1,6 @@
 """Cuida la memoria: que nada se repita, que nada quede sin dueño y que lo que llega de otros se lea como dato.
 
-  memoria.py revisar                  numeración, dueños, fronteras y parecidos entre patrones y entre lecciones
+  memoria.py revisar                  numeración, dueños, fronteras, áreas y parecidos entre patrones y entre lecciones
   memoria.py buscar "<qué pasó>"      lo más parecido que ya se sabe; se corre antes de anotar algo nuevo
   memoria.py compartir                las lecciones vivas de este equipo, listas para enviar, si no traen datos privados
   memoria.py recibir <aportes.json>   clasifica lecciones de otras personas. No cambia la memoria
@@ -16,6 +16,8 @@ import unicodedata
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[1] / "references"
+# Las áreas de ISO/IEC 25010:2023, con el nombre que usa el informe.
+AREAS = ["Hace lo que debe", "Fiable", "Seguro", "Fácil de usar", "Rápido", "Convive", "Se adapta", "Fácil de mantener", "Cuida a la persona"]
 SIMIOS = {"Explorador", "Tramposo", "Loco", "Pesado", "Saboteador", "Auditor", "Jefe"}
 REPETIDO, PARECIDO = 0.55, 0.28  # Medidos con frases de prueba en autoprueba.py.
 LARGO = 400  # Una lección cabe aquí; lo que sobra se corta y se avisa.
@@ -63,7 +65,7 @@ def palabras(texto: str) -> set[str]:
 
 def conocidas() -> list[tuple[str, str]]:
     """Dónde está cada cosa sabida, con todo lo que se dice de ella: así calza aunque se cuente con otras palabras."""
-    preguntas = {int(f[0]): f"{f[1]} {f[-1]}" for f in fronteras()}
+    preguntas = {int(f[0]): f"{f[1]} {f[3]}" for f in fronteras()}
     return ([(f"patrón {n}", f"{' '.join(f)} {preguntas.get(n, '')}") for n, f in patrones().items()]
             + [("aprendido", f[0]) for f in aprendidas()] + [("viva", v) for v in vivas()])
 
@@ -99,9 +101,18 @@ def problemas() -> list[str]:
     numeros = [int(x[0]) for x in f]
     malos += [f"patrón {n}: aparece {numeros.count(n)} veces en «Cuál es», debe ser una" for n in p if numeros.count(n) != 1]
     malos += [f"«Cuál es» nombra el patrón {n}, que no existe" for n in set(numeros) - set(p)]
-    malos += [f"patrón {x[0]}: dueño o frontera sin llenar" for x in f if len(x) != 4 or x[2] not in SIMIOS or not x[3]]
-    malos += [f"{s} no tiene ningún patrón" for s in SIMIOS - {"Explorador"} - {x[2] for x in f if len(x) == 4}]
+    malos += [f"patrón {x[0]}: dueño o frontera sin llenar" for x in f if len(x) != 5 or x[2] not in SIMIOS or not x[3]]
+    malos += [f"patrón {x[0]}: su área no existe" for x in f if len(x) == 5 and x[4] not in AREAS + (["Todas"] if x[0] == "8" else [])]
+    malos += [f"el área «{s}» no tiene ningún patrón" for s in AREAS if s not in {x[4] for x in f if len(x) == 5}]
+    malos += [f"{s} no tiene ningún patrón" for s in SIMIOS - {"Explorador"} - {x[2] for x in f if len(x) == 5}]
     malos += [f"lección sin algo real que la impida: {x[0][:50]}" for x in a if len(x) != 3 or not (R.parent / x[2].strip("`")).is_file()]
+    for area, suyos in ((x[0], x[3]) for x in filas(leer("evaluacion.md").split("## Resultado")[0])[1:]):
+        if [int(n) for n in re.findall(r"\d+", suyos)] != sorted(int(x[0]) for x in f if len(x) == 5 and x[4] == area):
+            malos.append(f"evaluacion.md no calza con «Cuál es» en el área «{area}»")
+    guia = R.parent / "docs" / "patrones.md"
+    if guia.is_file():  # La explicación para personas debe seguir a la lista.
+        titulos = dict(re.findall(r"(?m)^#### (\d+)\. (.+)$", guia.read_text(encoding="utf-8")))
+        malos += [f"patrón {n}: falta o cambió de nombre en docs/patrones.md" for n, x in p.items() if titulos.get(str(n)) != x[0].strip("*")]
     if len(v) > 10:
         malos.append(f"hay {len(v)} lecciones vivas y el máximo es 10")
     for grupo in ([(f"patrón {n}", " ".join(x[:2])) for n, x in p.items()], [("lección", x[0]) for x in a] + [("viva", x) for x in v]):

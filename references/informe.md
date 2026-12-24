@@ -3,7 +3,10 @@
 Lenguaje simple, sin jerga. Primero lo que importa.
 
 ## Resumen
-Tres líneas: veredicto (se puede entregar / no se puede entregar), cuántas fallas por gravedad, cuántos casos se corrieron. Al final, el tiempo, el modelo y lo gastado contra el tope.
+Tres líneas: el veredicto que da `evaluar.py areas`, cuántas fallas por gravedad, cuántos casos se corrieron. Al final, el tiempo, el modelo y lo gastado contra el tope.
+
+## Evaluación por área
+La tabla de `evaluar.py areas`, tal cual, con la línea del Juez. Después, una frase por cada área que no cumple o no se evaluó: qué significa para la persona.
 
 ## Para decidir
 Lo único que la persona tiene que mirar. Una fila por causa, a lo más cinco; el resto se resume en una línea.
@@ -15,10 +18,12 @@ Recomendación: «arreglar ahora», «puede esperar» o «dejar así», con su m
 
 ## Fallas
 Ordenadas por gravedad:
-- **Crítica**: pierde o daña datos, o entrega resultados falsos.
-- **Alta**: se cae o bloquea una función principal.
-- **Media**: molesta o confunde, tiene rodeo.
-- **Baja**: detalle visual o de texto.
+- **Crítica**: en el uso normal pierde o daña algo ya guardado, o entrega resultados falsos sin avisar.
+- **Alta**: se cae o bloquea una función principal, pierde lo escrito que aún no se guardaba, o daña datos solo si además falla el equipo (un corte, el disco).
+- **Media**: molesta, confunde o demora, y hay otra forma de lograrlo.
+- **Baja**: detalle visual o de texto, o algo muy difícil que ocurra.
+
+Si una falla solo pasa en ciertas condiciones, el informe las dice.
 
 Cada hallazgo:
 
@@ -32,6 +37,9 @@ Cada hallazgo:
 
 ## Sospechas
 Lo que ocurrió una vez y no se pudo repetir.
+
+## Lo que dijo el Juez
+Qué repitió, en qué no estuvo de acuerdo y cómo quedó. Si fue una revisión corta, se dice que no es independiente.
 
 ## Cobertura
 La matriz: entradas contra patrones, con «resistió», «falló», «sellado» (fecha), «pendiente» (no alcanzó el tope) o «no aplica».

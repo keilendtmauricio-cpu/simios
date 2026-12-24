@@ -2,6 +2,15 @@
 
 Cada versión nació de algo que salió mal. Lo más nuevo va arriba.
 
+## 9.0 · 24-12-2026 · Saber qué tan completo fue el examen
+- **Problema:** el informe decía qué se rompió, pero no qué áreas nadie había mirado. Al comparar los 22 patrones con las 9 áreas de ISO/IEC 25010, tres estaban vacías y en seguridad había uno solo. Y nadie revisaba al que escribe el informe.
+- **Evaluación:** cada patrón responde por un área y `evaluar.py` calcula el resultado. Lo que no se miró dice «no evaluado».
+- **Juez:** otro agente repite las fallas graves y una muestra de lo que resistió. Puede devolver el informe.
+- **Diez patrones nuevos,** ya son 32. Dos salieron de un ataque real; ocho, de la comparación con las normas.
+- **Herramientas:** `rastros.py` busca claves sin mostrarlas, `mutar.py` mide si las pruebas notarían un error y `accesible.js` revisa cada pantalla.
+- **Probado** en la copia de una app real: el Juez coincidió en 8 de 10 puntos y devolvió el informe. Halló una gravedad exagerada, un «resistió» que no resistía y casos inflados por los propios simios. De ahí salió el mínimo de 10 casos.
+- Guía de patrones, informes reales y cinco animaciones nuevas.
+
 ## 8.0 · 23-12-2026 · Cada falla en su lugar
 - **Problema:** una misma falla cabía en varios patrones, dos simios podían atacar lo mismo y nada avisaba si una lección nueva repetía otra. Y lo corregido fuera de un ataque no enseñaba nada.
 - **Cambio:** siete patrones nuevos, sacados de fallas reales: ya son 22. Cada uno tiene una pregunta, un dueño y una frontera, y `memoria.py` avisa si algo se repite o queda sin dueño.

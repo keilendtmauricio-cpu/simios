@@ -1,0 +1,426 @@
+{
+ "cruces": [
+  {
+   "entrada": "fechas en pantalla y en el PDF",
+   "patron": 10,
+   "resultado": "falló",
+   "casos": 50
+  },
+  {
+   "entrada": "fechas en pantalla y en el PDF",
+   "patron": 6,
+   "resultado": "resistió",
+   "casos": 14
+  },
+  {
+   "entrada": "archivos propios dañados",
+   "patron": 5,
+   "resultado": "falló",
+   "casos": 797
+  },
+  {
+   "entrada": "archivos propios dañados",
+   "patron": 6,
+   "resultado": "falló",
+   "casos": 95
+  },
+  {
+   "entrada": "archivos propios dañados",
+   "patron": 1,
+   "resultado": "falló",
+   "casos": 89
+  },
+  {
+   "entrada": "archivos propios dañados",
+   "patron": 10,
+   "resultado": "falló",
+   "casos": 89
+  },
+  {
+   "entrada": "base de datos dañada",
+   "patron": 10,
+   "resultado": "falló",
+   "casos": 577
+  },
+  {
+   "entrada": "base de datos dañada",
+   "patron": 6,
+   "resultado": "falló",
+   "casos": 12
+  },
+  {
+   "entrada": "totales, filtros y gráficos",
+   "patron": 25,
+   "resultado": "resistió",
+   "casos": 5821
+  },
+  {
+   "entrada": "días especiales",
+   "patron": 21,
+   "resultado": "falló",
+   "casos": 9
+  },
+  {
+   "entrada": "acciones a la vez desde 4 hilos",
+   "patron": 9,
+   "resultado": "resistió",
+   "casos": 3620
+  },
+  {
+   "entrada": "abrir dos fichas seguidas",
+   "patron": 9,
+   "resultado": "falló",
+   "casos": 1
+  },
+  {
+   "entrada": "cambios de nombre de los archivos",
+   "patron": 24,
+   "resultado": "falló",
+   "casos": 62
+  },
+  {
+   "entrada": "volumen hasta 2.300 registros",
+   "patron": 19,
+   "resultado": "falló",
+   "casos": 27
+  },
+  {
+   "entrada": "PDF creados",
+   "patron": 16,
+   "resultado": "resistió",
+   "casos": 11
+  },
+  {
+   "entrada": "PDF dañados",
+   "patron": 15,
+   "resultado": "resistió",
+   "casos": 56
+  },
+  {
+   "entrada": "textos raros en cada campo",
+   "patron": 16,
+   "resultado": "falló",
+   "casos": 777
+  },
+  {
+   "entrada": "textos raros en cada campo",
+   "patron": 6,
+   "resultado": "falló",
+   "casos": 756
+  },
+  {
+   "entrada": "disco que falla a mitad",
+   "patron": 2,
+   "resultado": "falló",
+   "casos": 28
+  },
+  {
+   "entrada": "disco que falla a mitad",
+   "patron": 7,
+   "resultado": "falló",
+   "casos": 25
+  },
+  {
+   "entrada": "archivo tomado un instante",
+   "patron": 11,
+   "resultado": "resistió",
+   "casos": 18
+  },
+  {
+   "entrada": "doble clic en Guardar",
+   "patron": 17,
+   "resultado": "falló",
+   "casos": 1
+  },
+  {
+   "entrada": "cerrar la ventana",
+   "patron": 3,
+   "resultado": "falló",
+   "casos": 1
+  },
+  {
+   "entrada": "cambio de día con la app abierta",
+   "patron": 20,
+   "resultado": "falló",
+   "casos": 1
+  },
+  {
+   "entrada": "un año mal escrito",
+   "patron": 23,
+   "resultado": "falló",
+   "casos": 1
+  },
+  {
+   "entrada": "fórmulas, HTML, SQL y rutas dentro de un documento",
+   "patron": 18,
+   "resultado": "resistió",
+   "casos": 29
+  },
+  {
+   "entrada": "registro de errores y temporales",
+   "patron": 26,
+   "resultado": "resistió",
+   "casos": 16
+  },
+  {
+   "entrada": "500 vueltas de uso normal",
+   "patron": 28,
+   "resultado": "resistió",
+   "casos": 1003
+  },
+  {
+   "entrada": "dos programas a la vez y una base de otra versión",
+   "patron": 30,
+   "resultado": "resistió",
+   "casos": 402
+  },
+  {
+   "entrada": "acciones que quitan algo",
+   "patron": 32,
+   "resultado": "resistió",
+   "casos": 28
+  },
+  {
+   "entrada": "405 pruebas propias, con 40 errores puestos a propósito",
+   "patron": 31,
+   "resultado": "falló",
+   "casos": 40
+  },
+  {
+   "entrada": "cinco pantallas",
+   "patron": 29,
+   "resultado": "resistió",
+   "casos": 1003
+  },
+  {
+   "entrada": "servidor local de la ventana",
+   "patron": 27,
+   "resultado": "pendiente"
+  },
+  {
+   "entrada": "programa construido e instalador",
+   "patron": 22,
+   "resultado": "pendiente"
+  }
+ ],
+ "fallas": [
+  {
+   "id": 1,
+   "titulo": "Un año mal escrito inventa alertas falsas",
+   "gravedad": "crítica",
+   "patron": 23,
+   "estado": "abierta"
+  },
+  {
+   "id": 2,
+   "titulo": "Al intercambiar nombres, la corrección pasa a otro registro",
+   "gravedad": "crítica",
+   "patron": 24,
+   "estado": "abierta"
+  },
+  {
+   "id": 3,
+   "titulo": "Escribir «26» como año deja el panel vacío",
+   "gravedad": "alta",
+   "patron": 10,
+   "estado": "abierta"
+  },
+  {
+   "id": 4,
+   "titulo": "Con doble clic en Guardar, Deshacer no deshace",
+   "gravedad": "media",
+   "patron": 17,
+   "estado": "abierta"
+  },
+  {
+   "id": 5,
+   "titulo": "Un cambio en grupo puede quedar a medias",
+   "gravedad": "alta",
+   "patron": 2,
+   "estado": "abierta"
+  },
+  {
+   "id": 6,
+   "titulo": "Cerrar la ventana pierde lo escrito sin preguntar",
+   "gravedad": "alta",
+   "patron": 3,
+   "estado": "abierta"
+  },
+  {
+   "id": 7,
+   "titulo": "Con la base dañada no abre ni explica nada",
+   "gravedad": "alta",
+   "patron": 6,
+   "estado": "abierta"
+  },
+  {
+   "id": 8,
+   "titulo": "Si no pudo guardar, dice que los datos no se perdieron",
+   "gravedad": "media",
+   "patron": 7,
+   "estado": "abierta"
+  },
+  {
+   "id": 9,
+   "titulo": "Un corte al exportar destruye el archivo anterior",
+   "gravedad": "media",
+   "patron": 2,
+   "estado": "abierta"
+  },
+  {
+   "id": 10,
+   "titulo": "La lista de carpetas dañada no se puede reparar desde el programa",
+   "gravedad": "media",
+   "patron": 1,
+   "estado": "abierta"
+  },
+  {
+   "id": 11,
+   "titulo": "Un error al editar la configuración sale en inglés o deja pantallas sin cargar",
+   "gravedad": "media",
+   "patron": 5,
+   "estado": "abierta"
+  },
+  {
+   "id": 12,
+   "titulo": "Un dato mal escrito en el archivo común impide abrir",
+   "gravedad": "media",
+   "patron": 5,
+   "estado": "abierta"
+  },
+  {
+   "id": 13,
+   "titulo": "Un solo archivo sin permiso detiene la lectura de todos",
+   "gravedad": "media",
+   "patron": 10,
+   "estado": "abierta"
+  },
+  {
+   "id": 14,
+   "titulo": "Después de medianoche sigue en el día anterior",
+   "gravedad": "media",
+   "patron": 20,
+   "estado": "abierta"
+  },
+  {
+   "id": 15,
+   "titulo": "Imágenes sin hora con un formato que el panel sí entiende",
+   "gravedad": "media",
+   "patron": 8,
+   "estado": "abierta",
+   "area": "Hace lo que debe"
+  },
+  {
+   "id": 16,
+   "titulo": "Una fila dañada apaga pantallas completas",
+   "gravedad": "baja",
+   "patron": 10,
+   "estado": "abierta"
+  },
+  {
+   "id": 17,
+   "titulo": "Si una ficha tarda y se abre otra, se ve la primera",
+   "gravedad": "baja",
+   "patron": 9,
+   "estado": "abierta"
+  },
+  {
+   "id": 18,
+   "titulo": "Doble clic en Exportar pide guardar dos veces",
+   "gravedad": "baja",
+   "patron": 17,
+   "estado": "abierta"
+  },
+  {
+   "id": 19,
+   "titulo": "Un carácter invisible hace fallar el Excel",
+   "gravedad": "baja",
+   "patron": 16,
+   "estado": "abierta"
+  },
+  {
+   "id": 20,
+   "titulo": "El 29 de febrero sin año queda sin fecha",
+   "gravedad": "baja",
+   "patron": 21,
+   "estado": "abierta"
+  },
+  {
+   "id": 21,
+   "titulo": "Avisos en inglés con archivos falsos",
+   "gravedad": "baja",
+   "patron": 6,
+   "estado": "abierta"
+  },
+  {
+   "id": 22,
+   "titulo": "Las pruebas no notan 9 de 40 errores puestos a propósito; dos cambiarían números que se muestran",
+   "gravedad": "media",
+   "patron": 31,
+   "estado": "abierta"
+  },
+  {
+   "id": 23,
+   "titulo": "Con 2.300 registros y uno de cada diez por revisar, guardar una corrección tarda 9 segundos",
+   "gravedad": "media",
+   "patron": 19,
+   "estado": "abierta"
+  }
+ ],
+ "juez": {
+  "quien": "otro agente",
+  "revisiones": [
+   {
+    "que": "falla 1",
+    "resultado": "confirmada",
+    "nota": "Se repite. Solo inventa alertas con menos de 7 meses de historia; con más, el documento igual falta en su mes"
+   },
+   {
+    "que": "falla 2",
+    "resultado": "confirmada",
+    "nota": "Se repite. Solo pasa si los dos nombres cambian entre una lectura y la siguiente"
+   },
+   {
+    "que": "falla 3",
+    "resultado": "confirmada",
+    "nota": "Se repite. Al deshacer, el panel vuelve"
+   },
+   {
+    "que": "falla 4",
+    "resultado": "otra gravedad",
+    "nota": "Se repite, pero no pierde nada y hay otro «Deshacer» que sí funciona: debería ser media",
+    "propone": "media"
+   },
+   {
+    "que": "falla 5",
+    "resultado": "confirmada",
+    "nota": "Se repite con una falla puesta por el Juez: de 4 cambios quedan 2"
+   },
+   {
+    "que": "falla 6",
+    "resultado": "confirmada",
+    "nota": "Comprobada cerrando la ventana real"
+   },
+   {
+    "que": "falla 7",
+    "resultado": "confirmada",
+    "nota": "Se repite con tres daños distintos"
+   },
+   {
+    "que": "500 vueltas de uso normal x 28",
+    "resultado": "resiste",
+    "nota": "1.483 vueltas propias, midiendo la memoria de todo el proceso"
+   },
+   {
+    "que": "volumen hasta 2.300 registros x 19",
+    "resultado": "falla",
+    "nota": "Resistía porque los 2.300 registros eran del tipo fácil. Con uno de cada diez por revisar, guardar tarda 9,4 segundos"
+   },
+   {
+    "que": "fechas en pantalla y en el PDF x 6",
+    "resultado": "resiste",
+    "nota": "16 fechas inválidas más, todas con aviso claro"
+   }
+  ]
+ }
+}

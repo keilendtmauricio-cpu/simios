@@ -268,8 +268,10 @@ for nombre, cambio, *archivo in [
         ("patrón sin dueño", lambda t: t.replace("| Pesado |", "|  |")),
         ("patrón fuera de la lista de preguntas", lambda t: t.replace(linea(t, "| 21 | ¿"), "")),
         ("patrón con dos preguntas", lambda t: t.replace(linea(t, "| 21 | ¿"), linea(t, "| 21 | ¿") + "\n" + linea(t, "| 21 | ¿"))),
-        ("patrón repetido con otro número", lambda t: t.replace(linea(t, "| 22 | **"), linea(t, "| 22 | **") + "\n" + linea(t, "| 17 | **").replace("| 17 |", "| 23 |"))),
-        ("salto en la numeración", lambda t: t.replace("| 22 |", "| 30 |")),
+        ("patrón repetido con otro número", lambda t: t.replace(linea(t, "| 32 | **"), linea(t, "| 32 | **") + "\n" + linea(t, "| 17 | **").replace("| 17 |", "| 33 |"))),
+        ("salto en la numeración", lambda t: t.replace("| 22 |", "| 90 |")),
+        ("patrón con un área que no existe", lambda t: t.replace("| Se adapta |", "| Otra |")),
+        ("área que no calza con la evaluación", lambda t: t.replace("| 13, 16,", "| 16,"), "evaluacion.md"),
         ("lección que apunta a nada", lambda t: t.replace("`scripts/sellos.py`", "`scripts/nada.py`"), "aprendizajes.md"),
         ("lección repetida con palabras cambiadas", lambda t: t + "| El ataque completo tardaba muchísimo, demasiado | x | `SKILL.md` |\n", "aprendizajes.md"),
         ("más de 10 vivas", lambda t: "".join(f"- cosa {chr(97 + i) * 6} distinta\n" for i in range(11)), "vivas.md")]:
@@ -319,6 +321,121 @@ with contextlib.redirect_stdout(io.StringIO()) as salida:
 mem.R = real
 caso("compartir: separa lo que trae datos privados", salida.getvalue().count("NO ENVIAR") == 1 and salida.getvalue().count("LISTA:") == 1, salida.getvalue())
 caso("las lecciones de este equipo no se publican", "references/vivas.md" in (S.parent / ".gitignore").read_text(encoding="utf-8").splitlines())
+
+# evaluar: el resultado por área sale de lo que se atacó, y el Juez puede devolverlo
+import evaluar
+por_area = evaluar.por_area()
+todos = [{"entrada": "x", "patron": n, "resultado": "resistió", "casos": 10} for a in por_area.values() for n in sorted(a)]
+falla = {"id": 1, "titulo": "t", "gravedad": "crítica", "patron": 2}
+
+
+def juicio(cruces=todos, fallas=(), juez=None, orden="areas", *extra):
+    (T / "ev.json").write_text(json.dumps({"cruces": list(cruces), "fallas": list(fallas), **({"juez": juez} if juez else {})}), encoding="utf-8")
+    return corre("evaluar.py", orden, T / "ev.json", *extra)
+
+
+def revisar(cruces=todos, fallas=(), quien="otro agente", **cambios):
+    pedido = evaluar.expediente({"cruces": list(cruces), "fallas": list(fallas)}, quien == "el mismo")
+    r = [{"que": x["que"], "resultado": "confirmada" if x["que"].startswith("falla ") else "resiste"} for x in pedido]
+    return {"quien": quien, "revisiones": r + [{"que": k.replace("_", " "), "resultado": v, "propone": "media"} for k, v in cambios.items()]}
+
+
+fila = lambda o, area: next((l for l in o.splitlines() if l.startswith(f"| {area} |")), "")
+caso("evaluar: cada patrón responde por una sola área", sorted(n for a in por_area.values() for n in a) == [n for n in sorted(mem.patrones()) if n != 8])
+c, o, _ = juicio(juez=revisar())
+caso("evaluar: todo atacado, sin fallas y revisado se puede entregar", c == 0 and "**SE PUEDE ENTREGAR**" in o and o.count("| Cumple |") == 9, o)
+c, o, _ = juicio([x for x in todos if x["patron"] not in (3, 22)], juez=revisar([x for x in todos if x["patron"] not in (3, 22)]))
+caso("evaluar: lo que no se miró no cumple", "| Parcial |" in fila(o, "Fiable") and "falta 3" in fila(o, "Fiable") and "| No evaluado |" in fila(o, "Se adapta") and "EN LO EVALUADO" in o, o)
+c, o, _ = juicio([{**x, "resultado": "pendiente"} if x["patron"] == 19 else x for x in todos])
+caso("evaluar: un pendiente no cuenta como mirado", "| Parcial |" in fila(o, "Rápido"), o)
+c, o, _ = juicio([{"entrada": "x", "patron": 22, "resultado": "no aplica", "motivo": "m"} if x["patron"] == 22 else x for x in todos])
+caso("evaluar: «no aplica» con motivo no baja el resultado", "| No aplica |" in fila(o, "Se adapta") and "Provisional" in o, o)
+for g, estado, dice in (("crítica", "No cumple", "NO SE PUEDE"), ("alta", "No cumple", "NO CONVIENE"), ("media", "Con reparos", "CON REPAROS"), ("baja", "Con reparos", "CON REPAROS")):
+    f1 = [{**falla, "gravedad": g}]
+    o = juicio(fallas=f1, juez=revisar(fallas=f1))[1]
+    caso(f"evaluar: con una falla {g}, {estado.lower()}", f"| {estado} |" in fila(o, "Fiable") and dice in o, o)
+o = juicio(fallas=[{**falla, "estado": "arreglada"}], juez=revisar(fallas=[falla]))[1]
+caso("evaluar: una falla arreglada ya no pesa", "| Cumple |" in fila(o, "Fiable") and "**SE PUEDE ENTREGAR**" in o, o)
+o = juicio(fallas=[{"id": 1, "titulo": "t", "gravedad": "alta", "patron": None, "area": "Seguro"}])[1]
+caso("evaluar: una falla sin patrón cuenta en su área", "| No cumple |" in fila(o, "Seguro"), o)
+o = juicio(fallas=[falla], juez=revisar(fallas=[falla], falla_1="no se repite"))[1]
+caso("juez: si algo no se repite, no hay veredicto", "SIN VEREDICTO" in o and "DEVUELTO, no coincide en: falla 1" in o, o)
+j = revisar(fallas=[falla], falla_1="no se repite")
+j["revisiones"].append({"que": "falla 1", "resultado": "confirmada"})
+caso("juez: corregido y vuelto a revisar, vale lo último", "Juez: APROBADO" in juicio(fallas=[falla], juez=j)[1])
+j = revisar(fallas=[falla], falla_1="otra gravedad")
+caso("juez: discutir la gravedad devuelve el informe", "DEVUELTO" in juicio(fallas=[falla], juez=j)[1])
+o = juicio(fallas=[{**falla, "gravedad": "media"}], juez=j)[1]
+caso("juez: si el Jefe acepta y corrige, aprueba y lo cuenta", "APROBADO TRAS CORREGIR" in o and "se corrigió: falla 1" in o and "CON REPAROS" in o, o)
+caso("juez: una falla que no se repite se resuelve al sacarla", "APROBADO TRAS CORREGIR" in juicio(juez=revisar(fallas=[falla], falla_1="no se repite"))[1])
+j = revisar()
+j["revisiones"][0]["resultado"] = "falla"
+mala = j["revisiones"][0]["que"]
+caso("juez: si algo que resistió falla, lo devuelve", f"DEVUELTO, no coincide en: {mala}" in juicio(juez=j)[1])
+ya = [{**x, "resultado": "falló"} if evaluar.nombre(x) == mala else x for x in todos]
+caso("juez: y al corregirlo no pide revisar otro punto", "APROBADO TRAS CORREGIR" in juicio(ya, juez=j)[1], juicio(ya, juez=j)[1])
+o = juicio([{**x, "casos": 9} if x["patron"] == 22 else x for x in todos])[1]
+caso("evaluar: muy pocos casos no bastan para cumplir", "| No evaluado |" in fila(o, "Se adapta") and "muy pocos casos" in fila(o, "Se adapta"), o)
+j = revisar(fallas=[falla])
+j["revisiones"].pop()
+caso("juez: con algo sin revisar no aprueba", "INCOMPLETO" in juicio(fallas=[falla], juez=j)[1])
+j["revisiones"] = [{"que": x["que"], "resultado": "no se pudo"} for x in evaluar.expediente({"cruces": todos, "fallas": [falla]}, False)]
+caso("juez: si no pudo repetir nada, no aprueba", "INCOMPLETO" in juicio(fallas=[falla], juez=j)[1])
+caso("juez: la revisión corta dice que no es independiente", "no es una revisión independiente" in juicio(fallas=[falla], juez=revisar(fallas=[falla], quien="el mismo"))[1])
+c, o, _ = juicio(todos, [falla, {**falla, "id": 2, "gravedad": "baja"}], None, "expediente")
+c2, o2, _ = juicio(todos[::-1], [falla, {**falla, "id": 2, "gravedad": "baja"}], None, "expediente")
+caso("juez: recibe las graves y una muestra que no depende de quien atacó", c == 0 and o == o2 and "falla 1:" in o and "falla 2:" not in o and o.count("resistió") == 6, o + o2)
+for nombre, k in [("«no aplica» sin motivo", dict(cruces=[{"entrada": "x", "patron": 5, "resultado": "no aplica"}])), ("«resistió» sin casos", dict(cruces=[{"entrada": "x", "patron": 5, "resultado": "resistió"}])),
+                  ("patrón que no existe", dict(cruces=[{**todos[0], "patron": 99}])), ("falla sin patrón ni área", dict(fallas=[{**falla, "patron": None}])),
+                  ("dos fallas con el mismo número", dict(fallas=[falla, falla])), ("respuesta inventada del Juez", dict(juez={"quien": "otro agente", "revisiones": [{"que": "falla 1", "resultado": "bien"}]}))]:
+    c, o, _ = juicio(**k)
+    caso(f"evaluar: rechaza {nombre}", c == 1 and limpio(o) and "no se puede usar" in o, o)
+juicio(fallas=[falla], juez=revisar(fallas=[falla]))
+malos = []
+for nombre, contenido in variantes(T / "ev.json"):
+    (T / "ev_x.json").write_bytes(contenido)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            evaluar.areas(e := evaluar.leer(T / "ev_x.json"))
+            evaluar.expediente(e, False)
+    except SystemExit:
+        pass
+    except Exception as x:
+        malos.append(f"{nombre}: {x!r}")
+caso("evaluar: ninguna deformación lo bota", not malos, str(malos[:3]))
+
+# rastros: encuentra, y nunca muestra el valor. Las claves se arman aquí para que no haya ninguna escrita
+r = T / "rastros"
+r.mkdir()
+claves = ["AKI" + "A" + "Q7" * 8, "ghp" + "_" + "a1B2" * 9, "correcto-caballo-9"]
+(r / "a.py").write_text(f"x = '{claves[0]}'\nPASSWORD = '{claves[2]}'\npassword = 'tu_clave_aqui'\napi_key = os.environ['K']\n", encoding="utf-8")
+(r / "b.bin").write_bytes(b"\0\0" + claves[1].encode() + b"\0")
+(r / "c.txt").write_text("Persona 12.345.678-5, persona@" + "correo.cl, otra@example.com", encoding="utf-8")
+c, o, _ = corre("rastros.py", r)
+caso("rastros: encuentra claves en texto y en binarios", "Posibles claves: 3" in o and "a.py:1 " in o and "a.py:2 " in o and "b.bin:1 " in o, o)
+caso("rastros: encuentra datos de personas", "RUT x1" in o and "correo x1" in o, o)
+caso("rastros: nunca muestra lo que encontró", not any(x in o for x in claves + ["12.345", "persona@"]), o)
+caso("rastros: carpeta que no existe", corre("rastros.py", T / "nada")[0] == 1)
+c, o, _ = corre("rastros.py", S.parent)
+caso("rastros: esta habilidad no trae claves", "Posibles claves: 0" in o, o)
+
+# mutar: distingue pruebas que miran de pruebas que solo pasan
+m = T / "mutar"
+(m / "tests").mkdir(parents=True)
+codigo = "def mayor(a, b):\n    if a > b:\n        return a\n    return b\n"
+(m / "calculo.py").write_text(codigo)
+(m / "tests/buena.py").write_text("import sys; sys.path.insert(0, '.')\nfrom calculo import mayor\nassert mayor(2, 1) == 2 and mayor(1, 2) == 2\n")
+(m / "tests/mala.py").write_text("import sys; sys.path.insert(0, '.')\nimport calculo\n")
+(m / "tests/falla.py").write_text("raise SystemExit(1)\n")
+notadas = {n: corre("mutar.py", m, "-n", 9, "-t", 20, "--", PY, f"tests/{n}.py", limite=60) for n in ("buena", "mala", "falla")}
+caso("mutar: las pruebas buenas notan casi todo", "notaron 2 de 3" in notadas["buena"][1] and "> por >=" in notadas["buena"][1], notadas["buena"][1])
+caso("mutar: las pruebas que no miran no notan nada", "notaron 0 de 3" in notadas["mala"][1], notadas["mala"][1])
+caso("mutar: si las pruebas ya fallaban, no inventa un resultado", notadas["falla"][0] == 1 and "no se puede medir" in notadas["falla"][1], notadas["falla"][1])
+(m / "tests/estorba.py").write_text("import os, sys, time\nr = " + repr(str(T / "turno")) + "\ntry: os.mkdir(r)\nexcept FileExistsError: raise SystemExit(1)\ntime.sleep(2)\nos.rmdir(r)\n")
+c, o, _ = corre("mutar.py", m, "-n", 9, "-t", 20, "--", PY, "tests/estorba.py", limite=60)
+caso("mutar: si las pruebas se estorban entre sí, lo dice y no mide", c == 1 and "no se puede medir" in o, o)
+caso("mutar: no toca el código original", (m / "calculo.py").read_text() == codigo)
+caso("mutar: programa inexistente se explica", (x := corre("mutar.py", m, "-n", 1, "--", "no-existe-este-programa"))[0] == 2 and limpio(x[1]), x[1])
 
 # venenos: lo que de verdad se pega desde Word o un PDF
 textos = json.loads((T / "v_ok/venenos.json").read_text(encoding="utf-8"))

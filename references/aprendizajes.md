@@ -36,3 +36,10 @@ Antes de anotar, corre `python scripts/memoria.py buscar "<qué pasó>"`. Muestr
 | Los venenos no traían los invisibles que se pegan desde Word o un PDF | Textos invisibles en la lista | `scripts/venenos.py` |
 | Una misma falla cabía en dos patrones y se atacaba dos veces | Una pregunta, un dueño y una frontera por patrón | `scripts/memoria.py` |
 | Lo corregido fuera de un ataque no se convertía en aprendizaje | También se aprende de las correcciones que ya tiene el proyecto | `SKILL.md` |
+| El informe no decía qué áreas nadie había mirado | Resultado por área calculado; sin cruces, «no evaluado» | `scripts/evaluar.py` |
+| Nadie revisaba al que escribe el informe | Un Juez que no atacó repite lo grave y una muestra | `references/juez.md` |
+| Las pruebas parecían notar todo, pero fallaban por estorbarse unas a otras | El control corre varias a la vez, igual que la medición | `scripts/mutar.py` |
+| Deshacer parecía fallar, y solo cambiaba un contador interno | Al comparar, quedan fuera contadores y fechas internas | `references/tropa.md` |
+| Se contaron casos anotados como buenos sin comparar nada | «Un ok que no vale», y el Juez lee cada script antes de correrlo | `references/juez.md` |
+| Un volumen grande resistió porque todos sus datos eran iguales y fáciles | Se varía lo que cambia el trabajo, no solo la cantidad | `references/patrones.md` |
+| Se buscó un dato privado en un registro que estaba vacío | Primero se provoca que el registro escriba algo | `references/tropa.md` |

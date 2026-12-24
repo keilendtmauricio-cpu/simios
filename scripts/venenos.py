@@ -9,7 +9,7 @@ TEXTOS = {
     "salto_word": "a\x0bb", "salto_pagina": "a\x0cb", "invisibles": "a\u200bb\ufeffc\u00add\u2028e", "control": "a\x01b\x1fc",
     "mitad_de_emoji": "a\ud83db", "nulo": "a\x00b", "saltos": "a\r\nb\tc", "comillas": "\"'`\\",
     "html": "<script>alert(1)</script>", "sql": "' OR '1'='1",
-    "formula": "=1+1", "ruta": "..\\..\\x", "reservado": "CON",
+    "formula": "=1+1", "formula_arroba": "@SUM(1,1)", "html_imagen": "<img src=x onerror=alert(1)>", "ruta": "..\\..\\x", "reservado": "CON",
     "negativo": "-1", "cero": "0", "gigante": "9" * 40, "coma": "1,5",
     "nan": "NaN", "infinito": "Infinity", "fecha_falsa": "31-02-2026",
     "no_bisiesto": "29-02-2027", "fecha_antigua": "01-01-1900",

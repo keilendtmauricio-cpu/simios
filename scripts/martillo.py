@@ -28,10 +28,10 @@ def matar_arbol(proc):
     proc.wait()
 
 
-def correr(args, limite):
+def correr(args, limite, carpeta=None):
     """Devuelve (código, salida). Código None significa cuelgue."""
     with tempfile.TemporaryFile() as salida:
-        proc = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=salida,
+        proc = subprocess.Popen(args, cwd=carpeta, stdin=subprocess.DEVNULL, stdout=salida,
                                 stderr=subprocess.STDOUT, start_new_session=os.name != "nt")
         try:
             codigo = proc.wait(timeout=limite)

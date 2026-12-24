@@ -1,7 +1,7 @@
 ---
 name: simios
-description: Tropa de simios de QA. Ataca un proyecto (escritorio, web, API o consola) con entradas venenosas, abuso de interfaz, volumen, sabotaje y revisión de resultados, siempre sobre una copia, y entrega un informe de fallas reproducidas.
-argument-hint: "[controlado | chimpance | gorila | kingkong] [tope, ej. 10%] [qué atacar]"
+description: Tropa de simios de QA. Ataca un proyecto (escritorio, web, API o consola) con entradas venenosas, abuso de interfaz, volumen, sabotaje y revisión de resultados, siempre sobre una copia, y entrega un informe de fallas reproducidas, evaluado en 9 áreas de calidad y revisado por un Juez.
+argument-hint: "[controlado | chimpance | gorila | kingkong] [tope, ej. 10%] [con juez] [qué atacar]"
 disable-model-invocation: true
 ---
 
@@ -22,7 +22,7 @@ Pedido: `$ARGUMENTS`
 | `gorila` | La tropa completa sobre todo el sistema | hasta 4 | 1 h |
 | `kingkong` | Tropa completa, rondas repetidas hasta que una ronda no halle nada nuevo | hasta 6 | lo que el usuario fije |
 
-Lanzar `/simios gorila` o `/simios kingkong` es el pedido del usuario de usar subagentes.
+Lanzar `/simios gorila` o `/simios kingkong` es el pedido del usuario de usar subagentes, incluido el Juez. En `controlado` y `chimpance` la revisión es corta y sin subagente, salvo que el pedido diga «con juez».
 
 ## El gasto (antes de todo lo demás)
 
@@ -40,7 +40,7 @@ El tope son puntos del límite de 5 horas: con 35 % usado y tope 10, se llega a 
 
 **Sin medidor** (terminal, clave de API o si no responde): dilo. No inventes porcentajes ni uses otra vía para leer registros internos. Pídele al usuario el número de `/usage`; si no lo tiene, corre solo `controlado`, con un único grupo de ataques.
 
-**`controlado`:** ordena los cruces sin sello por daño: primero lo que pierde o altera datos (patrones 1, 2, 4 y 3), luego lo que apaga el sistema (5 y 10) y después el resto. Ataca en grupos chicos, de a uno, y sella cada grupo que resista antes de pasar al siguiente. Lo que no alcanza queda en el informe como «pendiente», y los sellos hacen que la próxima vez se siga desde ahí. La matriz abierta por tope no es una falla del ataque, pero se dice.
+**`controlado`:** ordena los cruces sin sello por daño: primero lo que pierde o altera datos (patrones 1, 2, 4, 3, 24 y 23), luego lo que apaga el sistema (5 y 10) y después el resto. Ataca en grupos chicos, de a uno, y sella cada grupo que resista antes de pasar al siguiente. Lo que no alcanza queda en el informe como «pendiente», y los sellos hacen que la próxima vez se siga desde ahí. La matriz abierta por tope no es una falla del ataque, pero se dice.
 
 ## La jaula (antes de atacar)
 
@@ -54,22 +54,26 @@ Los simios borran, sobrescriben y saturan. Por eso:
 
 ## El ritual
 
+Sigue los cinco pasos de una evaluación de calidad (ISO/IEC 25040:2024): definir qué se evalúa, diseñar cómo, planificar, ejecutar y concluir.
+
 La meta es encontrarlo todo en **una** pasada: lo que se escapa y aparece después cuesta otra corrección, otra versión y otra validación. Por eso se piensa entero antes de atacar, y se ataca de una vez.
 
-0. Lee juntos `references/aprendizajes.md`, `references/patrones.md` y `references/tropa.md`.
-1. **Explorador.** Lee el proyecto y escribe `mapa.md`: qué hace, cómo se ejecuta, cada entrada posible (campos, archivos, parámetros, botones, rutas) y qué resultado debería ser correcto. Corre las pruebas que ya existan y anota lo que falle antes de atacar. Mira en la historia de git qué se ha corregido: donde ya falló algo, suele haber un hermano. Termina con una **matriz**: cada entrada y cada archivo que se lee o escribe, contra cada patrón de `patrones.md`. Corre `python "${CLAUDE_SKILL_DIR}/scripts/sellos.py" ver <proyecto>`. Cada cruce dice «atacar», «sellado» si su sello está vigente, o «no aplica» con su motivo. Es lo que evita descubrir en la tercera vuelta algo que se podía ver leyendo.
-2. **Ataque.** Lanza los simios del nivel sobre toda la matriz, en un solo script que no se detenga en la primera falla. El script recibe qué grupo correr, para lanzar varios a la vez, cada uno en su carpeta temporal, sin pasar de la mitad de los procesadores. Parte de un caso base completo (todas las fuentes presentes y con contenido) y comprueba primero que ese caso funciona. Miles de casos cuestan casi nada dentro de un script. Mira el resultado donde lo ve la persona, no solo lo que devuelve la función. Cada simio deja sus scripts y evidencias en `jaula/_simios/<simio>/`.
+0. **Definir.** Lee juntos `references/aprendizajes.md`, `references/patrones.md`, `references/tropa.md` y `references/evaluacion.md`.
+1. **Explorador: diseñar y planificar.** Lee el proyecto y escribe `mapa.md`: qué hace, cómo se ejecuta, cada entrada posible (campos, archivos, parámetros, botones, rutas) y qué resultado debería ser correcto. Corre las pruebas que ya existan y anota lo que falle antes de atacar. Mira en la historia de git qué se ha corregido: donde ya falló algo, suele haber un hermano. Termina con una **matriz**: cada entrada y cada archivo que se lee o escribe, contra cada patrón de `patrones.md`. Corre `python "${CLAUDE_SKILL_DIR}/scripts/sellos.py" ver <proyecto>`. Cada cruce dice «atacar», «sellado» si su sello está vigente, o «no aplica» con su motivo. Las 9 áreas tienen que aparecer: si a un área no le toca ningún cruce, es una pregunta sin hacer. Corre también `rastros.py` sobre la jaula: el filtro es por nombre y una clave dentro del código pasa. Es lo que evita descubrir en la tercera vuelta algo que se podía ver leyendo.
+2. **Ataque: ejecutar.** Lanza los simios del nivel sobre toda la matriz, en un solo script que no se detenga en la primera falla. El script recibe qué grupo correr, para lanzar varios a la vez, cada uno en su carpeta temporal, sin pasar de la mitad de los procesadores. Parte de un caso base completo (todas las fuentes presentes y con contenido) y comprueba primero que ese caso funciona. Miles de casos cuestan casi nada dentro de un script. Mira el resultado donde lo ve la persona, no solo lo que devuelve la función. Cada simio deja sus scripts y evidencias en `jaula/_simios/<simio>/`.
 3. **Barrido.** Por cada falla, busca la misma causa en el resto del código y ataca también esos lugares. Aquí se cierra la matriz: ningún cruce queda sin resultado.
-4. **Jefe.** Repite cada falla desde cero. Lo que no se reproduce va a "sospechas", aparte. Asigna a cada falla un solo patrón con «Cuál es» de `patrones.md`, junta las que comparten causa y ordena por daño.
-5. **Informe** con el formato de `references/informe.md`, guardado en `<proyecto>/informes-simios/AAAA-MM-DD-HHMM.md`. Con los sellos y el consumo, es lo único que se escribe en el proyecto real.
-6. Pregunta qué arreglar, por **causa** y no falla por falla: la persona decide una vez por causa. Recomienda qué arreglar primero y di qué se puede dejar. Al arreglar:
+4. **Jefe.** Repite cada falla desde cero. Lo que no se reproduce va a "sospechas", aparte. Asigna a cada falla un solo patrón con «Cuál es» de `patrones.md`, junta las que comparten causa y ordena por daño. Escribe `evaluacion.json` (formato en `scripts/evaluar.py --help`) con todos los cruces, también los pendientes.
+5. **Juez.** Corre `evaluar.py expediente` y sigue `references/juez.md`. En `gorila` y `kingkong`, o si el pedido dice «con juez», es un subagente que no atacó: recibe la copia, el informe, `evaluacion.json` sin los resultados de los scripts, y esas reglas. En los demás, `--corto`. Si el tope dice CERRAR, revisión corta. Agrega su respuesta a `evaluacion.json`. Lo que devuelva se corrige en el informe antes de mostrarlo.
+6. **Informe: concluir.** Con el formato de `references/informe.md` y la tabla que da `evaluar.py areas`, guardado en `<proyecto>/informes-simios/AAAA-MM-DD-HHMM.md`, con su `.json` al lado. Con los sellos y el consumo, es lo único que se escribe en el proyecto real.
+7. Pregunta qué arreglar, por **causa** y no falla por falla: la persona decide una vez por causa. Recomienda qué arreglar primero y di qué se puede dejar. Al arreglar:
    - Busca la causa más temprana y arréglala en el lugar común, no en cada síntoma. Si ya se arregló antes y volvió, no pongas otro parche: averigua por qué no alcanzó.
    - Antes de tocar nada, lista todos los caminos que pasan por esa causa (crear, guardar, respaldar, exportar) y arréglalos juntos.
    - Cada falla queda como prueba permanente del proyecto. Córrela también contra el código anterior: ahí debe fallar. Si pasa en los dos, no prueba nada.
    - Repite el mismo script de ataque completo sobre una copia fresca, no solo el caso arreglado.
    - Anota el resultado con `presupuesto.py arreglado <proyecto> --arregladas N --antes N --despues N --minutos N`. «Antes» y «después» son casos con falla del mismo ataque. Lo que no mediste, no lo pongas.
+   - En `evaluacion.json` marca la falla como «arreglada» y vuelve a sacar la tabla de áreas.
    - Prueba lo que la persona usa de verdad: el programa construido y su instalador, no solo el código.
-7. **Aprender.** Sigue la sección de abajo antes de dar el ataque por terminado.
+8. **Aprender.** Sigue la sección de abajo antes de dar el ataque por terminado.
 
 ## Cuándo parar
 
@@ -98,7 +102,7 @@ Cuentan los errores de los simios, no los del proyecto: falsas alarmas, fallas q
 
 ## Honestidad
 
-Di siempre qué no se atacó y por qué. "No encontré fallas" solo vale acompañado de cuántos casos se corrieron y qué quedó fuera.
+Di siempre qué no se atacó y por qué. El resultado de cada área lo calcula `evaluar.py`, no se escribe a mano: «Cumple» exige que todos sus patrones se hayan atacado o tengan motivo para no aplicar. Se dice «evaluado según», nunca «certificado». "No encontré fallas" solo vale acompañado de cuántos casos se corrieron y qué quedó fuera.
 
 ## Subagentes
 
