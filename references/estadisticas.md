@@ -11,6 +11,7 @@ No se nombra ningún proyecto. Lo que no se midió dice «sin medir»: nunca se 
 | 23-12-2026 | controlado | App de escritorio en Python | 152 archivos, 12.934 líneas de código | Claude Opus 5.6 | 13 min | 10.182 | 17 (4 críticas, 3 altas, 6 medias, 4 bajas) | 4 puntos |
 | 23-12-2026 | gorila | App de escritorio que lee documentos | 64 archivos, 11.661 líneas de código | Claude Opus 5.6 | 12 min | 13.246 | 21 (2 críticas, 5 altas, 8 medias, 6 bajas) | 5 puntos |
 | 24-12-2026 | patrones 11, 18, 26 y 28 a 32 | La misma copia | igual | Claude Opus 5.6 | sin medir | 1.536 | 1 media, y otra que halló el Juez | sin medir |
+| 28-12-2026 | chimpancé | Un cambio en una app de escritorio en Python | 26 archivos, 793 líneas nuevas | Claude Opus 5.6 | 14 min, con los arreglos | 6.056 | 3 (1 alta, 1 media, 1 baja) | 3 puntos |
 
 - **Tiempo:** desde que se fija el tope hasta que se anota el consumo. No incluye arreglar.
 - **Casos:** ataques automáticos. No cuenta las pruebas que el proyecto ya traía.
@@ -30,6 +31,7 @@ El mismo ataque, repetido sobre el código arreglado. Cuenta casos con falla, no
 |---|---|---|---|---|---|
 | 23-12-2026 | App de escritorio en Python | 17 de 17 | 714 de 8.860 | 2 de 9.273 | 12 min las 10 medias y bajas, con pruebas y ataque repetido; las 7 graves, sin medir |
 | 23-12-2026 | Otra app de escritorio en Python | todas las causas halladas | 642 de 3.045 | 0 de 3.045 | sin medir |
+| 28-12-2026 | Un cambio en una app de escritorio en Python | 3 de 3, y el problema que motivó el cambio | 311 de 2.632 | 0 de 5.533 | sin medir |
 
 Los 2 casos que quedan en la primera no afectan a la persona: uno pierde una cuenta secundaria, pero el resultado llega; el otro no se puede hacer desde la pantalla.
 
@@ -47,7 +49,7 @@ Repetir el ataque completo, con hasta cinco grupos a la vez, tomó 74 segundos.
 
 ### Qué tipo de falla aparece más
 
-Las 47 fallas de los tres ataques, cada una en un solo [patrón](patrones.md).
+Las 47 fallas de los tres primeros ataques, cada una en un solo [patrón](patrones.md).
 
 | Patrón | Fallas |
 |---|---|
